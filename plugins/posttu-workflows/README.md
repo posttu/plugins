@@ -17,6 +17,14 @@ Posttu Workflows focuses specifically on Posttu's workflow automation engine so 
 2. Describe the automation you want to build (for example: *"Build an RSS-to-social workflow in Posttu that summarizes new blog posts with AI and drafts a post for X"*), or ask to inspect a failing workflow run.
 3. Review the draft graph and test-run results, then explicitly confirm when you are ready to publish the workflow to production.
 
+## Advanced MCP access
+
+For custom automations that also need platform-specific actions or data extraction, you can use Posttu’s full MCP server.
+
+Add `https://posttu.com/api/v1/mcp` as a separate server in your MCP client. Sign in with OAuth or use a scoped developer API key. Grant only the permissions your integration needs. The installed plugin connection stays unchanged.
+
+[See the MCP setup guide](https://docs.posttu.com/mcp-server)
+
 ## Data and privacy
 
 This plugin communicates exclusively with Posttu's authenticated MCP server at `https://posttu.com/api/v1/mcp/public` using your authorized OAuth 2.1 session and granted workflow/channel scopes. It sends only the workflow definitions, test payloads, and queries you request and stores no credentials or workspace data locally.
