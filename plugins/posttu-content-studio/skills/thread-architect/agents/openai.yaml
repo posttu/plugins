@@ -1,0 +1,11 @@
+interface:
+  display_name: "Thread Architect"
+  short_description: "Write character-checked threads for X, Bluesky, and Threads."
+  brand_color: "#1700CD"
+  default_prompt: "Turn this technical blog post into a 6-part X thread with strict 280-character limits."
+
+policy:
+  products:
+    - CHAT
+    - CODEX
+  allow_implicit_invocation: true

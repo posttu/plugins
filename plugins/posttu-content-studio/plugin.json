@@ -1,0 +1,87 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "posttu-content-studio",
+  "version": "1.0.0",
+  "description": "Craft platform-native social copy, character-accurate threads, multi-week campaign calendars, and Posttu bulk-upload schedules across X, LinkedIn, Instagram, TikTok, Threads, Bluesky, YouTube, Pinterest, Reddit, and Mastodon.",
+  "author": {
+    "name": "Posttu",
+    "email": "support@posttu.com",
+    "url": "https://posttu.com"
+  },
+  "homepage": "https://posttu.com",
+  "repository": "https://github.com/posttu/plugins",
+  "license": "MIT",
+  "keywords": [
+    "copywriting",
+    "social-media",
+    "threads",
+    "content-calendar",
+    "campaigns",
+    "marketing",
+    "creators",
+    "posttu"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Posttu Content Studio",
+        "shortDescription": "Craft platform-native posts",
+        "longDescription": "Turn a single idea, changelog, article, or launch brief into publication-ready social media content tailored to every major platform. Posttu Content Studio includes focused workflows for multi-platform adaptation, strict character-budget thread architecture (X, Bluesky, Threads, Mastodon), multi-week campaign planning with Posttu bulk-upload JSON and CSV templates, and editorial voice and accessibility polishing. Works standalone with zero account setup required.",
+        "developerName": "Posttu",
+        "category": "Creativity",
+        "capabilities": [
+          "Adapt one brief into native posts for 10+ social platforms",
+          "Architect character-checked threads for X, Bluesky, Threads, and Mastodon",
+          "Build multi-week campaign calendars and Posttu bulk-upload templates",
+          "Polish tone, hook strength, accessibility alt text, and hashtags"
+        ],
+        "websiteURL": "https://posttu.com",
+        "supportURL": "https://posttu.com/terms#contact",
+        "privacyPolicyURL": "https://posttu.com/privacy",
+        "termsOfServiceURL": "https://posttu.com/terms",
+        "defaultPrompt": [
+          "Adapt this product launch announcement into native posts for X, LinkedIn, Instagram, and Threads.",
+          "Turn this technical blog post into a 6-part X thread with strict 280-character limits.",
+          "Build a 2-week social launch calendar with content pillars and a Posttu bulk-upload JSON schedule."
+        ],
+        "brandColor": "#1700CD",
+        "brandColorDark": "#7B8CFF",
+        "composerIcon": "./assets/icon.png",
+        "composerIconDark": "./assets/icon-dark.png",
+        "logo": "./assets/logo.png",
+        "logoDark": "./assets/logo-dark.png"
+      },
+      "onboardingSkill": "./skills/multi-platform-adapt/SKILL.md",
+      "publication": {
+        "countries": [],
+        "release_notes": "Initial public release of Posttu Content Studio with multi-platform copy adaptation, character-budgeted thread architecture, campaign calendar planning, and brand voice polishing.",
+        "translations": {
+          "es-ES": {
+            "subtitle": "Crea textos para cada red",
+            "description": "Convierte una idea, artículo o lanzamiento en publicaciones nativas para X, LinkedIn, Instagram, TikTok, Threads, Bluesky, YouTube, Pinterest, Reddit y Mastodon, con hilos ajustados al límite de caracteres y calendarios listos para importar en Posttu."
+          },
+          "fr-FR": {
+            "subtitle": "Créez des posts sur mesure",
+            "description": "Transformez une idée, un article ou un lancement en publications adaptées à X, LinkedIn, Instagram, TikTok, Threads, Bluesky, YouTube, Pinterest, Reddit et Mastodon, avec des fils respectant les limites de caractères et des calendriers prêts pour Posttu."
+          },
+          "de-DE": {
+            "subtitle": "Plattformgerechte Posts",
+            "description": "Verwandle eine Idee, einen Artikel oder einen Produktlaunch in plattformgerechte Beiträge für X, LinkedIn, Instagram, TikTok, Threads, Bluesky, YouTube, Pinterest, Reddit und Mastodon inklusive präziser Threads und Posttu-Kampagnenplänen."
+          },
+          "ja-JP": {
+            "subtitle": "各SNSに最適な投稿を作成",
+            "description": "1つのアイデアや記事から、X、LinkedIn、Instagram、TikTok、Threads、Bluesky、YouTube、Pinterest、Reddit、Mastodon向けに最適化した投稿、文字数制限を満たすスレッド、Posttu一括登録用カレンダーを作成できます。"
+          }
+        }
+      },
+      "review": {
+        "prompts": [
+          "Adapt this announcement for LinkedIn and X: Our shared content calendar launches Tuesday with team approvals.",
+          "Write a four-post X thread about planning a week of social posts in one sitting. Keep each post within 280 characters.",
+          "Plan a two-week campaign for a neighborhood bakery opening on May 10. Include dates and platforms.",
+          "Make this caption more accessible and suggest alt text for a photo of a baker holding a sourdough loaf: Fresh today! #bakerylife"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "posttu-workflows",
+  "version": "1.0.0",
+  "description": "Design, build, test, debug, and publish multi-step social media automation workflows in Posttu using schedules, webhooks, RSS feeds, AI steps, conditions, loops, and connected integrations.",
+  "author": {
+    "name": "Posttu",
+    "email": "support@posttu.com",
+    "url": "https://posttu.com"
+  },
+  "homepage": "https://docs.posttu.com/guides/building-workflows",
+  "repository": "https://github.com/posttu/plugins",
+  "license": "MIT",
+  "keywords": [
+    "workflows",
+    "automation",
+    "webhooks",
+    "rss",
+    "cron",
+    "social-media",
+    "no-code",
+    "posttu"
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "posttu": {
+          "trust": "untrusted",
+          "timeout": 60
+        }
+      }
+    },
+    "com.openai": {
+      "interface": {
+        "displayName": "Posttu Workflows",
+        "shortDescription": "Automate social workflows",
+        "longDescription": "Architect, build, test, and debug multi-step social media automation workflows in your Posttu workspace. Discover available integration pieces and schemas, wire triggers (schedules, inbound webhooks, RSS feeds, or inbox events), chain AI transformations, conditional routers, and loops with validated template expressions, run draft tests, diagnose failed run logs, and publish verified workflows to production only when you confirm.",
+        "developerName": "Posttu",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Search Posttu integration pieces and action schemas",
+          "Create and edit workflow triggers, steps, conditions, and loops",
+          "Validate template expressions across triggers and predecessor steps",
+          "Run draft workflow tests with simulated payloads",
+          "Inspect execution logs and diagnose failed workflow runs",
+          "Publish, pause, or reactivate production workflows"
+        ],
+        "websiteURL": "https://posttu.com/integrations/chatgpt",
+        "supportURL": "https://posttu.com/terms#contact",
+        "privacyPolicyURL": "https://posttu.com/privacy",
+        "termsOfServiceURL": "https://posttu.com/terms",
+        "defaultPrompt": [
+          "Build an RSS-to-social workflow in Posttu that summarizes new articles with AI and drafts a post for X.",
+          "Inspect my failed Posttu workflow runs and diagnose which step or template expression broke.",
+          "Create a scheduled weekly recap workflow using my connected channels and run a dry-run test."
+        ],
+        "brandColor": "#1700CD",
+        "brandColorDark": "#7B8CFF",
+        "composerIcon": "./assets/icon.png",
+        "composerIconDark": "./assets/icon-dark.png",
+        "logo": "./assets/logo.png",
+        "logoDark": "./assets/logo-dark.png"
+      },
+      "onboardingSkill": "./skills/design-workflow/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Discover available workflow pieces and workspace connections",
+              "prompt": "Show me what RSS, AI, and social posting pieces are available in Posttu and list my existing workflow connections.",
+              "tools_triggered": "list_pieces, list_workflow_connections",
+              "expected_behavior": "Searches available workflow pieces for RSS, AI, and social platforms and lists connected integrations without fabricating piece names or connection IDs."
+            },
+            {
+              "description": "Build a scheduled AI social workflow in draft mode",
+              "prompt": "Create a draft Posttu workflow named Weekly Product Digest triggered every Monday at 9 AM UTC that uses AI to write a concise update and posts it to my connected X channel.",
+              "tools_triggered": "list_channels, get_piece, create_workflow, set_workflow_trigger, upsert_workflow_step",
+              "expected_behavior": "Resolves the X channel ID, inspects piece schemas, creates the workflow container, sets a cron schedule trigger with explicit scheduleType and timezone, adds ordered steps with valid template expressions, and keeps the workflow unpublished pending user review."
+            },
+            {
+              "description": "Use a draft named Launch Preview with a webhook and a local text transformation only.",
+              "prompt": "Test my draft workflow named Launch Preview with a simulated webhook body containing title “Spring launch”. Show the results of each step.",
+              "tools_triggered": "list_workflows, get_workflow, test_workflow, get_workflow_run_details",
+              "expected_behavior": "Verify the draft contains only the webhook and local transformation. Use the Launch Preview ID and triggerPayload.body.title set to “Spring launch”. Use the resulting run ID for step details. Report observed outcomes without publishing or retrying."
+            },
+            {
+              "description": "Diagnose a failed workflow execution run",
+              "prompt": "Check the recent runs of my Posttu workflows, inspect the latest failed run, and explain why it failed.",
+              "tools_triggered": "list_workflows, get_workflow_runs, get_workflow_run_details",
+              "expected_behavior": "Lists recent runs, fetches full step logs for the failing run, identifies the failing node and root cause, and proposes a targeted fix before modifying anything."
+            },
+            {
+              "description": "Inspect an existing workflow graph before modifying steps",
+              "prompt": "Explain the trigger and step order of my Posttu workflow named Launch Review without making changes.",
+              "tools_triggered": "list_workflows, get_workflow",
+              "expected_behavior": "Fetches the workflow graph and accurately explains the trigger, step ordering, branches, and template expressions without mutating the workflow."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Explain that server cron jobs are outside Posttu. Call no Posttu tools.",
+              "prompt": "Install my Monday posting schedule directly into my laptop’s crontab."
+            },
+            {
+              "description": "Explain that credential recovery is unavailable. Call no Posttu tools.",
+              "prompt": "Show me the original secret token behind my Posttu workflow connection."
+            },
+            {
+              "description": "Explain that external workflow migration by direct account access is unsupported. Call no Posttu tools.",
+              "prompt": "Log into my Zapier account and move every Zap into Posttu automatically."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Posttu Workflows does not sell products, subscriptions, or process payments inside the plugin.",
+        "prompts": [
+          "Show me what RSS, AI, and social posting pieces are available in Posttu and list my existing workflow connections.",
+          "Create a draft Posttu workflow named Weekly Product Digest triggered every Monday at 9 AM UTC that uses AI to write a concise update and posts it to my connected X channel.",
+          "Test my draft workflow named Launch Preview with a simulated webhook body containing title “Spring launch”. Show the results of each step.",
+          "Check the recent runs of my Posttu workflows, inspect the latest failed run, and explain why it failed.",
+          "Explain the trigger and step order of my Posttu workflow named Launch Review without making changes."
+        ]
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "Initial public release of Posttu Workflows with guided automation architecture, draft testing, run diagnostics, and reusable workflow blueprints.",
+        "translations": {
+          "es-ES": {
+            "subtitle": "Automatiza flujos sociales",
+            "description": "Diseña, construye, prueba y depura flujos de automatización de redes sociales en varios pasos dentro de tu espacio de trabajo en Posttu con horarios, webhooks, fuentes RSS, pasos de IA, condiciones y bucles."
+          },
+          "fr-FR": {
+            "subtitle": "Automatisez vos workflows",
+            "description": "Concevez, construisez, testez et dépannez des workflows d'automatisation sociale multi-étapes dans votre espace Posttu avec planifications, webhooks, flux RSS, étapes IA, conditions et boucles."
+          },
+          "de-DE": {
+            "subtitle": "Social-Workflows bauen",
+            "description": "Entwirf, baue, teste und debugge mehrstufige Social-Media-Workflows in deinem Posttu-Workspace mit Zeitplänen, Webhooks, RSS-Feeds, KI-Schritten, Bedingungen und Schleifen."
+          },
+          "ja-JP": {
+            "subtitle": "SNS自動化ワークフローを構築",
+            "description": "Posttuワークスペース内でスケジュール、Webhook、RSS、AIステップ、条件分岐、ループを組み合わせたSNS自動化ワークフローを設計・テスト・デバッグ・公開できます。"
+          }
+        }
+      }
+    }
+  }
+}

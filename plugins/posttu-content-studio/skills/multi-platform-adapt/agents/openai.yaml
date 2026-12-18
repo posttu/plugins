@@ -1,0 +1,11 @@
+interface:
+  display_name: "Multi-Platform Adapt"
+  short_description: "Adapt one brief into native posts for 10+ social platforms."
+  brand_color: "#1700CD"
+  default_prompt: "Adapt this product launch announcement into native posts for X, LinkedIn, Instagram, and Threads."
+
+policy:
+  products:
+    - CHAT
+    - CODEX
+  allow_implicit_invocation: true

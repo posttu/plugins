@@ -1,0 +1,19 @@
+interface:
+  display_name: "Debug Workflow Runs"
+  short_description: "Inspect failed Posttu workflow logs and verify fixes."
+  brand_color: "#1700CD"
+  default_prompt: "Check the recent runs of my Posttu workflows, inspect any failed run, and explain how to fix it."
+
+policy:
+  products:
+    - CHAT
+    - CODEX
+  allow_implicit_invocation: true
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "posttu"
+      description: "Posttu workspace MCP server for workflow run logs and diagnostics"
+      transport: "streamable_http"
+      url: "https://posttu.com/api/v1/mcp/public"

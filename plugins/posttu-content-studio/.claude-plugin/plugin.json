@@ -1,0 +1,27 @@
+{
+  "name": "posttu-content-studio",
+  "displayName": "Posttu Content Studio",
+  "version": "1.0.0",
+  "description": "Craft platform-native social copy, character-accurate threads, multi-week campaign calendars, and Posttu bulk-upload templates across X, LinkedIn, Instagram, TikTok, Threads, Bluesky, YouTube, Pinterest, Reddit, and Mastodon.",
+  "author": {
+    "name": "Posttu",
+    "email": "support@posttu.com",
+    "url": "https://posttu.com"
+  },
+  "homepage": "https://posttu.com",
+  "repository": "https://github.com/posttu/plugins",
+  "license": "MIT",
+  "keywords": [
+    "copywriting",
+    "social-media",
+    "threads",
+    "content-strategy",
+    "campaigns",
+    "posttu"
+  ],
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://docs.posttu.com",
+  "supportUrl": "https://docs.posttu.com",
+  "privacyPolicyUrl": "https://posttu.com/privacy",
+  "termsOfServiceUrl": "https://posttu.com/terms"
+}

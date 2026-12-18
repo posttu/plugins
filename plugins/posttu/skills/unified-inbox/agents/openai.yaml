@@ -1,0 +1,19 @@
+interface:
+  display_name: "Unified Inbox"
+  short_description: "Triage social DMs, comments, mentions, and listening."
+  brand_color: "#1700CD"
+  default_prompt: "Summarize unread comments and direct messages in my Posttu inbox and suggest replies for my review."
+
+policy:
+  products:
+    - CHAT
+    - CODEX
+  allow_implicit_invocation: true
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "posttu"
+      description: "Posttu workspace MCP server for unified inbox and social listening"
+      transport: "streamable_http"
+      url: "https://posttu.com/api/v1/mcp/public"

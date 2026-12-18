@@ -1,0 +1,11 @@
+interface:
+  display_name: "Brand Voice Polish"
+  short_description: "Tighten social drafts for hooks, voice, and accessibility."
+  brand_color: "#1700CD"
+  default_prompt: "Audit this draft LinkedIn and X post for hook strength, clarity, and accessibility, and give me two sharper rewrites."
+
+policy:
+  products:
+    - CHAT
+    - CODEX
+  allow_implicit_invocation: true

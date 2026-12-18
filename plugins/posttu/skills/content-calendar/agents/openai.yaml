@@ -1,0 +1,19 @@
+interface:
+  display_name: "Content Calendar"
+  short_description: "Audit Posttu schedules, fill gaps, and organize tags."
+  brand_color: "#1700CD"
+  default_prompt: "Audit my Posttu content calendar for the next 14 days and highlight any empty days or channel gaps."
+
+policy:
+  products:
+    - CHAT
+    - CODEX
+  allow_implicit_invocation: true
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "posttu"
+      description: "Posttu workspace MCP server for calendar schedules and workspace tags"
+      transport: "streamable_http"
+      url: "https://posttu.com/api/v1/mcp/public"

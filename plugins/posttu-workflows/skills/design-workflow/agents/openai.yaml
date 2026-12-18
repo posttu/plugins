@@ -1,0 +1,19 @@
+interface:
+  display_name: "Design Workflow"
+  short_description: "Architect, build, and dry-run Posttu automation workflows."
+  brand_color: "#1700CD"
+  default_prompt: "Create a scheduled weekly update workflow in Posttu using AI and my connected X channel, then run a draft test."
+
+policy:
+  products:
+    - CHAT
+    - CODEX
+  allow_implicit_invocation: true
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "posttu"
+      description: "Posttu workspace MCP server for workflow authoring and testing"
+      transport: "streamable_http"
+      url: "https://posttu.com/api/v1/mcp/public"

@@ -1,0 +1,27 @@
+{
+  "name": "posttu-workflows",
+  "displayName": "Posttu Workflows",
+  "version": "1.0.0",
+  "description": "Design, build, test, debug, and publish multi-step social media automation workflows in Posttu with schedules, webhooks, RSS feeds, AI steps, conditional branches, and loops.",
+  "author": {
+    "name": "Posttu",
+    "email": "support@posttu.com",
+    "url": "https://posttu.com"
+  },
+  "homepage": "https://docs.posttu.com/guides/building-workflows",
+  "repository": "https://github.com/posttu/plugins",
+  "license": "MIT",
+  "keywords": [
+    "workflows",
+    "automation",
+    "webhooks",
+    "rss",
+    "social-media",
+    "posttu"
+  ],
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://docs.posttu.com/guides/building-workflows",
+  "supportUrl": "https://docs.posttu.com",
+  "privacyPolicyUrl": "https://posttu.com/privacy",
+  "termsOfServiceUrl": "https://posttu.com/terms"
+}

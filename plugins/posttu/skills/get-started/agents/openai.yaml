@@ -1,0 +1,19 @@
+interface:
+  display_name: "Posttu Setup"
+  short_description: "Inspect connected Posttu channels and upcoming schedule."
+  brand_color: "#1700CD"
+  default_prompt: "List my connected social channels in Posttu and show what is scheduled for the next 7 days."
+
+policy:
+  products:
+    - CHAT
+    - CODEX
+  allow_implicit_invocation: true
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "posttu"
+      description: "Posttu workspace MCP server for channels, schedules, posts, inbox, and workflows"
+      transport: "streamable_http"
+      url: "https://posttu.com/api/v1/mcp/public"

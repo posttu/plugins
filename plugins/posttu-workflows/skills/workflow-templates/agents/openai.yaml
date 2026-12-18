@@ -1,0 +1,19 @@
+interface:
+  display_name: "Workflow Templates"
+  short_description: "Start from proven Posttu social automation blueprints."
+  brand_color: "#1700CD"
+  default_prompt: "Show me the best Posttu workflow blueprints for automating RSS-to-social posts and inbox alerts."
+
+policy:
+  products:
+    - CHAT
+    - CODEX
+  allow_implicit_invocation: true
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "posttu"
+      description: "Posttu workspace MCP server for creating workflows from blueprints"
+      transport: "streamable_http"
+      url: "https://posttu.com/api/v1/mcp/public"

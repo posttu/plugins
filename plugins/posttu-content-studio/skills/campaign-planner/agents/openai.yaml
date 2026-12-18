@@ -1,0 +1,11 @@
+interface:
+  display_name: "Campaign Planner"
+  short_description: "Plan launch calendars and Posttu bulk-upload schedules."
+  brand_color: "#1700CD"
+  default_prompt: "Build a 2-week social launch calendar with content pillars and a Posttu bulk-upload JSON schedule."
+
+policy:
+  products:
+    - CHAT
+    - CODEX
+  allow_implicit_invocation: true

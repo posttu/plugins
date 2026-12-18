@@ -1,0 +1,32 @@
+# Publishing & Approval Tools Reference
+
+Exact tool names and key parameters exposed by the Posttu MCP server (`https://posttu.com/api/v1/mcp/public`):
+
+## Channel & Media Discovery
+
+- **`list_channels`** (`channels:read`): `{ onlySocialChannels?: boolean }` — Returns visible channels including disconnected accounts. Only target `CONNECTED` channels.
+- **`finalize_media`** (`posts:write`): `{ mediaIds: string[] }` — Verifies 1–50 Posttu IDs after upload. Use the Posttu upload flow or a separate authenticated REST client for `POST /api/media/upload` and the signed PUT. Keep credentials and signed URLs out of chat. Attach IDs with `exists: true` and `PROCESSING` or `LIVE` in `postDetails.base.media`.
+- **`get_media_status`** (`posts:read`) accepts `{ id: string }` for one Posttu media ID. Check the upload on `PENDING`, recheck `PROCESSING` with bounded backoff, and stop on `FAILED` or an unavailable asset. `LIVE` confirms asset readiness. Use `get_post` to verify the post separately.
+
+## Reading Posts
+
+- **`list_posts`** (`posts:read`): `{ from?: string, to?: string, limit?: number, cursor?: string }` — Lists drafts, scheduled posts, and approval queue items.
+- **`get_post`** (`posts:read`): `{ id: string }` — Fetches full details for a single post.
+- **`get_bulk_upload_status`** (`posts:read`): `{ groupId: string }` — Checks progress and per-item results for a bulk upload job.
+
+## Creating & Updating Posts
+
+- **`create_post`** (`posts:write`):
+  - `postDetails.base`: `{ text?, title?, firstComment?, media?, timestamp?, shouldPostImmediately?, useNextSlot?, postType?, assignedApprovers?, requireAllApprovers?, generateShortLink?, thread?, poll?, other? }`
+  - `postDetails.channels`: either `string[]` (array of channel IDs) or `Record<string, ChannelOverride>` where each override can set `{ text?, title?, firstComment?, media?, timestamp?, postType?, poll?, other? }`.
+  - `isDraft`: boolean (default `false`; prefer `true` unless scheduling or explicitly publishing).
+  - `autoShiftOnLimit`: boolean (shift to next open slot if daily limit reached).
+- **`update_post`** (`posts:write`): `{ id: string, text?, title?, firstComment?, media?, timestamp?, postType?, poll?, other?, thread? }` — Updates an existing post.
+- **`bulk_upload_posts`** (`posts:write`): `{ isDraft?: boolean, posts: Array<{ platform, channelId, timestamp, text?, title?, mediaUrl?, mediaId?, postImmediately?, other? }> }` — Bulk-creates and schedules posts.
+
+## Approval Pool & Lifecycle
+
+- **`approve_posts`** (`posts:write`): `{ postIds: string[], scheduleMode?: "SCHEDULE_APPROVED" | "WAIT_FOR_ALL" }` — Approves pending posts.
+- **`reject_posts`** (`posts:write`): `{ postIds: string[], reason?: string }` — Rejects pending posts with optional feedback.
+- **`move_post_to_draft`** (`posts:write`): `{ postId: string, isMultiPost?: boolean }` — Reverts a scheduled or approved post back to draft.
+- **`delete_post`** (`posts:delete`): `{ id: string, isScheduled?: boolean }` — Deletes a post (always confirm with the user first).

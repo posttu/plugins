@@ -1,0 +1,19 @@
+interface:
+  display_name: "Publish & Schedule"
+  short_description: "Draft, schedule, cross-post, and approve Posttu posts."
+  brand_color: "#1700CD"
+  default_prompt: "Draft a cross-platform launch announcement for my connected X and LinkedIn channels and save it as a draft."
+
+policy:
+  products:
+    - CHAT
+    - CODEX
+  allow_implicit_invocation: true
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "posttu"
+      description: "Posttu workspace MCP server for channel discovery and post publishing"
+      transport: "streamable_http"
+      url: "https://posttu.com/api/v1/mcp/public"
