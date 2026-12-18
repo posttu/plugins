@@ -1,0 +1,61 @@
+{
+  "name": "posttu-plugins",
+  "owner": {
+    "name": "Posttu",
+    "email": "support@posttu.com",
+    "url": "https://posttu.com"
+  },
+  "description": "Official Posttu plugins for multi-platform social media publishing, content calendars, unified inbox management, social listening, workflow automation, and platform-native content creation.",
+  "version": "1.0.0",
+  "plugins": [
+    {
+      "name": "posttu",
+      "displayName": "Posttu",
+      "source": "./plugins/posttu",
+      "description": "Manage connected social channels, draft and schedule posts, organize content calendars, triage unified inbox conversations, monitor brand mentions, and orchestrate automation workflows in Posttu.",
+      "category": "Productivity",
+      "tags": [
+        "social-media",
+        "scheduling",
+        "content-calendar",
+        "unified-inbox",
+        "social-listening",
+        "workflows",
+        "posttu"
+      ],
+      "strict": true
+    },
+    {
+      "name": "posttu-workflows",
+      "displayName": "Posttu Workflows",
+      "source": "./plugins/posttu-workflows",
+      "description": "Design, build, test, debug, and publish multi-step social media automation workflows in Posttu with schedules, webhooks, RSS feeds, AI steps, conditional branches, and loops.",
+      "category": "Automation",
+      "tags": [
+        "workflows",
+        "automation",
+        "webhooks",
+        "rss",
+        "social-media",
+        "posttu"
+      ],
+      "strict": true
+    },
+    {
+      "name": "posttu-content-studio",
+      "displayName": "Posttu Content Studio",
+      "source": "./plugins/posttu-content-studio",
+      "description": "Craft platform-native social copy, character-accurate threads, multi-week campaign calendars, and Posttu bulk-upload templates across X, LinkedIn, Instagram, TikTok, Threads, Bluesky, YouTube, Pinterest, Reddit, and Mastodon.",
+      "category": "Marketing & Content",
+      "tags": [
+        "copywriting",
+        "social-media",
+        "threads",
+        "content-strategy",
+        "campaigns",
+        "posttu"
+      ],
+      "strict": true
+    }
+  ]
+}

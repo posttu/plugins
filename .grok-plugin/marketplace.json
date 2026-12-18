@@ -1,0 +1,69 @@
+{
+  "name": "posttu-plugins",
+  "description": "Official Posttu plugins for multi-platform social media scheduling, content calendars, unified inbox triage, social listening, workflow automation, and platform-native copywriting.",
+  "owner": {
+    "name": "Posttu"
+  },
+  "plugins": [
+    {
+      "name": "posttu",
+      "description": "Official Posttu workspace integration (Hosted MCP Server + Skills). List connected social channels, draft and schedule cross-platform posts, audit content calendars, triage unified inbox conversations, monitor brand mentions, and orchestrate automation workflows.",
+      "category": "productivity",
+      "source": {
+        "type": "local",
+        "path": "./plugins/posttu"
+      },
+      "homepage": "https://docs.posttu.com/mcp-server",
+      "keywords": [
+        "posttu",
+        "posttu mcp",
+        "posttu schedule",
+        "posttu calendar",
+        "posttu inbox"
+      ],
+      "domains": [
+        "posttu.com",
+        "docs.posttu.com"
+      ]
+    },
+    {
+      "name": "posttu-workflows",
+      "description": "Official Posttu Workflows integration (Hosted MCP Server + Skills). Design, build, dry-run test, debug, and publish multi-step social media automation workflows in Posttu using schedules, webhooks, RSS feeds, AI steps, conditions, and loops.",
+      "category": "automation",
+      "source": {
+        "type": "local",
+        "path": "./plugins/posttu-workflows"
+      },
+      "homepage": "https://docs.posttu.com/guides/building-workflows",
+      "keywords": [
+        "posttu workflows",
+        "posttu automation",
+        "posttu rss",
+        "posttu webhook"
+      ],
+      "domains": [
+        "posttu.com",
+        "docs.posttu.com"
+      ]
+    },
+    {
+      "name": "posttu-content-studio",
+      "description": "Official Posttu Content Studio skills pack (Skills only, no auth required). Adapt briefs into native posts across 10+ social networks, write character-checked threads, build launch calendars, and generate Posttu bulk-upload JSON schedules.",
+      "category": "productivity",
+      "source": {
+        "type": "local",
+        "path": "./plugins/posttu-content-studio"
+      },
+      "homepage": "https://posttu.com",
+      "keywords": [
+        "posttu content studio",
+        "posttu thread",
+        "posttu bulk upload",
+        "posttu campaign"
+      ],
+      "domains": [
+        "posttu.com"
+      ]
+    }
+  ]
+}
