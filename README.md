@@ -9,7 +9,7 @@ Clone this repository and open its root in a compatible client. The [Codex](.age
 For Claude Code, run these commands from the repository root.
 
 ```sh
-claude plugin marketplace add .
+claude plugin marketplace add "$PWD"
 claude plugin install posttu@posttu-plugins
 ```
 
