@@ -15,7 +15,8 @@
 
 ## Outbound Replies & Engagement (Confirm Before Sending)
 
-- **`send_message`** (`inbox:write`): `{ platform: string, channelId: string, chatId: string, messageData: { message?: string, text?: string }, recipientId?: string, skipFollowUpCancellation?: boolean }`
+- **`send_message`** (`inbox:write`): `{ platform: string, channelId: string, chatId: string, messageData: { message?: string, media?: Array<{ item: { id: string, source?: "POSTTU" }, order?: number }> }, recipientId?: string, skipFollowUpCancellation?: boolean }`
+  - Supply text or at least one ready file. See [Attachments and receipts](message-delivery.md) before sending or retrying.
 - **`send_comment`** (`inbox:write`): `{ platform: string, channelId: string, messageData: { message?: string, text?: string }, inboxItemId?: string, externalPostId?: string, externalCommentId?: string, isReply?: boolean }`
 - **`like_inbox_item`** / **`unlike_inbox_item`** (`inbox:write`): `{ inboxItemId: string, channelId: string, platform: string, externalCommentId?: string, externalPostId?: string }`
 

@@ -17,6 +17,7 @@ Sign in with OAuth when your client requests access. Check the selected workspac
 | Check accounts | Which of my connected channels need attention? |
 | Save drafts | Save the LinkedIn and X versions as Posttu drafts only. |
 | Review the calendar | Find gaps in next week’s schedule by channel. |
+| Verify an upload | Check whether this library file is ready for a post and a direct message. |
 | Review conversations | Prioritize unread messages and suggest replies in chat. |
 | Check listening | Compare positive and negative mentions over the last month. |
 | Explore workflow templates | Show how an RSS digest would work. Keep it in chat. |
@@ -25,6 +26,12 @@ Sign in with OAuth when your client requests access. Check the selected workspac
 | Investigate a failure | Find the failed step in the latest digest run and explain the error. |
 
 Supported hosts can display interactive channels, posts, calendar, inbox, listening and workflow views. Review the content, destination and timing before publishing. A workflow test can also trigger real actions. Check its steps and approve any external effects first.
+
+## Media and delivery
+
+Upload new files in Posttu first. The plugin can finalize a completed upload and check its status. A verified file can be attached to a post during processing. A direct message must wait until every attachment is ready. If a send appears incomplete, check the conversation before retrying. Manage broadcasts in the Posttu inbox.
+
+[Upload guide](https://docs.posttu.com/guides/media-uploads) · [Messages with media](https://docs.posttu.com/guides/sending-messages-with-media)
 
 ## Advanced MCP access
 
