@@ -1,6 +1,6 @@
 interface:
   display_name: "Unified Inbox"
-  short_description: "Triage social DMs, comments, mentions, and listening."
+  short_description: "Triage replies, verify DM media and track mentions."
   brand_color: "#1700CD"
   default_prompt: "Summarize unread comments and direct messages in my Posttu inbox and suggest replies for my review."
 

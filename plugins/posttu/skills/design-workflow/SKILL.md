@@ -13,6 +13,10 @@ Follow this disciplined 6-step protocol whenever creating or re-architecting an 
 
 - Read [references/construction-checklist.md](references/construction-checklist.md) for exact parameter conventions for triggers, step ordering, condition branches, loops, and connections.
 
+## Webhook direction
+
+An inbound workflow webhook starts a workflow when another service posts to it. An outbound event subscription sends workspace events to a separate destination. The public plugin can configure an available workflow trigger. It has no standalone event subscription management tools. For outbound subscriptions, explain the distinction and refer to [webhook subscriptions](https://docs.posttu.com/webhooks/subscriptions). Do not create an inbound trigger as a substitute or expose signing credentials.
+
 ## Protocol
 
 1. **Clarify the automation contract** (only ask if genuinely ambiguous):
