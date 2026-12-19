@@ -1,35 +1,12 @@
 ---
 name: workflow-automation
-description: Create, configure, test, debug, publish, pause, and monitor Posttu automation workflows using triggers, AI steps, social actions, conditions, loops, and connected integrations. Use when the user wants to automate social posting, RSS-to-social feeds, webhook publishing, inbox alerts, or troubleshoot workflow runs in Posttu. Do not use for GitHub Actions, Zapier, or unrelated CI/CD pipelines.
+description: Inspect existing Posttu workflows and manage their lifecycle. Use to explain a saved graph, review recent run status, test an existing draft, publish a version, pause, resume or delete a workflow. Route new designs to design-workflow, recipe requests to workflow-templates and failure investigations to debug-workflow-runs.
 ---
 
-# Posttu Workflow Automation
+# Manage an existing Posttu workflow
 
-Before calling `test_workflow`, inspect the current draft with `get_workflow`. A simulated trigger can still run external actions. If a step could publish, send, spend credits or change external data, explain its effects and require explicit confirmation for the exact test targets. Prefer a test workspace and local transformations.
-
-Follow this protocol to build, test, debug, and publish reliable automation workflows in Posttu. Explicit user instructions always take priority over these defaults.
-
-## Reference Files
-
-- Read [references/workflow-protocol.md](references/workflow-protocol.md) for the exact step construction rules, `{{...}}` template expression namespaces, schedule trigger settings, and condition/loop nesting syntax.
-
-## Workflow
-
-1. **Discover real pieces, channels, and connections first**:
-   - Call `list_pieces` (`search`, `includeProps: true`) and `get_piece` (`pieceName` in lowercase snake_case such as `ai`, `x`, `slack`, `rss_feed`) to inspect exact action names and required settings before creating steps.
-   - Call `list_channels` for social channel IDs and `list_workflow_connections` for third-party app `__connectionId` values. Never guess piece names, action names, or connection IDs.
-2. **Build the draft workflow**:
-   - Create a container with `create_workflow` (`name`, optional `description`), or inspect an existing workflow with `get_workflow`.
-   - Configure the trigger with `set_workflow_trigger`. For `schedule` triggers, always populate `settings.scheduleType` (`"cron"`, `"interval"`, or `"preset"`) along with the matching schedule field (`cronExpression`, `intervalValue`/`intervalUnit`, or `preset`) and optional `timezone`.
-   - Add steps in execution order via `upsert_workflow_step`, wiring `afterStepId` / `previousStepId` for sequential steps, `parentStepId` + `branchId` for conditional branches, and `parentStepId` for loop bodies.
-3. **Test before publishing**:
-   - Run a draft test with `test_workflow` (supplying realistic sample `triggerPayload`; nest webhook payloads under `{ "body": { ... } }`).
-   - Inspect execution results via `get_workflow_run_details` (or `get_workflow_runs` for history) and fix any expression or setting errors before proposing publication.
-4. **Publish or modify production state with confirmation**:
-   - Always summarize the trigger, step chain, external side effects, and test-run outcome and ask for explicit user confirmation before calling `publish_workflow` (which creates a release snapshot and activates production runs), `activate_workflow`, or `delete_workflow`.
-
-## Guardrails
-
-- Never publish a workflow without running or offering a draft `test_workflow` check first.
-- Never hardcode secrets or API tokens inside workflow step settings; rely on workspace connections discovered via `list_workflow_connections`.
-- Never delete a workflow (`delete_workflow`) without explicit user confirmation naming the workflow ID and name.
+1. Resolve the workflow by ID or match the name with `list_workflows`. If several match, clarify before changing anything. Use `get_workflow` to inspect its trigger, steps and publication state. Distinguish draft changes from active behavior.
+2. For a walkthrough, describe the trigger, order, branches and external actions. Read [the workflow reference](references/workflow-protocol.md) for expression and branch semantics. For status, call `get_workflow_runs` and report the latest returned status and timestamp. Stop after answering read-only requests.
+3. Before a requested test, inspect the draft again. Simulated triggers can send messages, publish posts, consume credits or change external data. Explain those effects and obtain confirmation for the exact targets before running a test with such steps. Use `test_workflow` with representative input, nesting webhook data under `body`. Inspect `get_workflow_run_details` and report failures without revealing secrets.
+4. Before publishing, offer a draft test. Summarize the trigger, actions, destinations and test evidence or any untested steps. Require explicit confirmation for the named workflow before `publish_workflow`, `activate_workflow` or `delete_workflow`. Publishing activates a version. Use `activate_workflow` with `isActive: false` to pause and `true` to resume.
+5. Report the returned state. After a timeout, check the workflow before retrying a change.

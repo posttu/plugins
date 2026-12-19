@@ -1,8 +1,8 @@
 interface:
-  display_name: "Workflow Automation"
-  short_description: "Build, test, and publish Posttu automation workflows."
+  display_name: "Manage Workflows"
+  short_description: "Inspect, test, pause or publish existing workflows."
   brand_color: "#1700CD"
-  default_prompt: "List my Posttu automation workflows and help me build a scheduled weekly update workflow."
+  default_prompt: "Show my saved Posttu workflows and explain which ones are active."
 
 policy:
   products:

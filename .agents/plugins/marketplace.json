@@ -12,33 +12,9 @@
       },
       "policy": {
         "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Productivity"
-    },
-    {
-      "name": "posttu-workflows",
-      "source": {
-        "source": "local",
-        "path": "./plugins/posttu-workflows"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Developer Tools"
-    },
-    {
-      "name": "posttu-content-studio",
-      "source": {
-        "source": "local",
-        "path": "./plugins/posttu-content-studio"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
         "authentication": "ON_USE"
       },
-      "category": "Creativity"
+      "category": "Productivity"
     }
   ]
 }

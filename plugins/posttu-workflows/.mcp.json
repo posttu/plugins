@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "posttu": {
-      "type": "http",
-      "url": "https://posttu.com/api/v1/mcp/public"
-    }
-  }
-}

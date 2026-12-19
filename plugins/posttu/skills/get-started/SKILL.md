@@ -5,7 +5,9 @@ description: Orient a user in their Posttu workspace by listing connected social
 
 # Posttu Workspace Orientation
 
-Follow this workflow to give the user a clear, accurate overview of their connected Posttu workspace. Explicit user instructions always take priority over these defaults.
+When introducing Posttu, offer to write from a brief, check a connected workspace or review a workflow. For writing alone, use multi-platform-adapt, thread-architect, campaign-planner or brand-voice-polish. Skip sign-in and workspace calls for these tasks.
+
+Use the steps below only for a requested workspace overview. For a narrower request, fetch only the data needed. An inbox question or a run investigation does not require a calendar check.
 
 ## Steps
 

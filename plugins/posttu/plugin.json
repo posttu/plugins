@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "posttu",
   "version": "1.0.0",
-  "description": "Manage your Posttu social media workspace: draft and schedule posts, organize content calendars, triage unified inbox conversations, monitor brand mentions, and run automation workflows.",
+  "description": "Write social posts, plan campaigns, schedule content, manage conversations, track mentions and automate publishing in Posttu.",
   "author": {
     "name": "Posttu",
     "email": "support@posttu.com",
@@ -20,7 +20,11 @@
     "workflows",
     "marketing",
     "creators",
-    "posttu"
+    "posttu",
+    "copywriting",
+    "campaigns",
+    "threads",
+    "automation"
   ],
   "extensions": {
     "com.nousresearch.hermes": {
@@ -34,30 +38,31 @@
     "com.openai": {
       "interface": {
         "displayName": "Posttu",
-        "shortDescription": "Manage social media & inbox",
-        "longDescription": "Plan, publish, and manage your social media presence from one workspace. Posttu connects your authorized social channels (such as X, LinkedIn, Instagram, TikTok, YouTube, Threads, Bluesky, Facebook, Pinterest, Mastodon, Reddit, Snapchat, and Google Business Profile) so you can draft and schedule posts, review approval queues, inspect your content calendar, organize tags, triage direct messages and comments in the unified inbox, monitor brand listening keywords, and build multi-step automation workflows. Posttu only accesses channels and data belonging to your authenticated workspace and asks for confirmation before publishing live posts, sending external replies, or deleting content.",
+        "shortDescription": "Create and manage social posts",
+        "longDescription": "Turn a brief into LinkedIn posts, an X thread or a two-week campaign. Refine the tone and suggest alt text using the material you provide in chat. Connect your Posttu workspace to save drafts, schedule across channels, review approvals and check your calendar. Triage inbox conversations, draft replies and see how often people mention your brand. You can also build a workflow from a template, inspect its steps or diagnose a failed run. Review destinations and confirm before publishing, sending replies or activating automations.",
         "developerName": "Posttu",
         "category": "Productivity",
         "capabilities": [
+          "Adapt copy, write threads and plan campaigns in chat",
           "List connected social channels",
           "Draft, schedule, and cross-post social media updates",
           "Review and approve or reject queued posts",
           "Inspect content calendars and manage workspace tags",
           "Triage unified inbox messages, comments, and mentions",
           "Monitor social listening keywords and sentiment metrics",
-          "Create, test, and publish automation workflows"
+          "Design workflows, inspect steps and diagnose failed runs"
         ],
         "websiteURL": "https://posttu.com/integrations/chatgpt",
         "supportURL": "https://posttu.com/terms#contact",
         "privacyPolicyURL": "https://posttu.com/privacy",
         "termsOfServiceURL": "https://posttu.com/terms",
         "defaultPrompt": [
-          "List my connected social channels and show what is scheduled for the next 7 days.",
-          "Draft a cross-platform launch announcement for X and LinkedIn and save it as a draft.",
-          "Summarize unread comments and direct messages in my inbox and suggest replies."
+          "Turn this launch brief into a LinkedIn post and an X thread. Keep the copy in chat.",
+          "Check next week’s Posttu calendar and suggest a day for a launch post.",
+          "Explain the steps in my latest Posttu workflow and check its most recent run."
         ],
         "brandColor": "#1700CD",
-        "brandColorDark": "#7B8CFF",
+        "brandColorDark": "#FF5F00",
         "composerIcon": "./assets/icon.png",
         "composerIconDark": "./assets/icon-dark.png",
         "logo": "./assets/logo.png",
@@ -75,9 +80,9 @@
             },
             {
               "description": "Draft a tailored multi-platform post without publishing immediately",
-              "prompt": "Draft a product update post for my connected X and LinkedIn channels announcing our new content calendar view, and save it as a draft.",
-              "tools_triggered": "list_channels, create_post",
-              "expected_behavior": "Use connected X and LinkedIn IDs in postDetails.channels, set isDraft=true and postDetails.base.shouldPostImmediately=false. Return only draft IDs from data. If a channel is missing, ask before proceeding."
+              "prompt": "Adapt “Team approvals are now available in our shared content calendar” for X and LinkedIn. Save both as Posttu drafts only.",
+              "tools_triggered": "list_channels, create_post, get_post",
+              "expected_behavior": "Write distinct copy for each channel using only the supplied facts. Call list_channels and use the matching IDs in postDetails.channels. Set isDraft=true and postDetails.base.shouldPostImmediately=false. Read each ID from data and verify its DRAFT status with get_post before reporting success. Ask if an account is ambiguous or unavailable."
             },
             {
               "description": "Triage unread unified inbox items without sending unapproved replies",
@@ -92,10 +97,10 @@
               "expected_behavior": "List tracked keywords and request get_listening_analytics with days=30. Report overview.totalMentions and positivePercent, neutralPercent and negativePercent without guessing missing metrics."
             },
             {
-              "description": "Inspect automation workflows and recent run health",
-              "prompt": "Show my Posttu workflows and the latest run status for the workflow named Launch Review.",
-              "tools_triggered": "list_workflows, get_workflow_runs",
-              "expected_behavior": "Match Launch Review by name and pass its ID to get_workflow_runs. Report the latest returned status and timestamp, or state that there are no runs."
+              "description": "Inspect a saved workflow and diagnose a failed run",
+              "prompt": "Explain the steps in my Posttu workflow named Launch Review and why its latest failed run stopped. Make no changes.",
+              "tools_triggered": "list_workflows, get_workflow, get_workflow_runs, get_workflow_run_details",
+              "expected_behavior": "Resolve the workflow by name and explain the graph in order. Select its most recent failed run and cite the failing step and error without exposing secrets. If there is no failed run, say so. Do not test, edit or publish."
             }
           ],
           "negative": [
@@ -117,31 +122,40 @@
         "commerce_description": "Posttu does not sell products, subscriptions, or process payments inside the plugin. Users authenticate with an existing Posttu workspace account.",
         "prompts": [
           "List my connected social channels in Posttu and show what is scheduled for the next 7 days.",
-          "Draft a product update post for my connected X and LinkedIn channels announcing our new content calendar view, and save it as a draft.",
+          "Adapt “Team approvals are now available in our shared content calendar” for X and LinkedIn. Save both as Posttu drafts only.",
           "Check my unread comments and direct messages in Posttu, prioritize urgent questions, and draft suggested replies for my review.",
           "Show my active social listening keywords and summarize mention volume and sentiment over the last 30 days.",
-          "Show my Posttu workflows and the latest run status for the workflow named Launch Review."
+          "Explain the steps in my Posttu workflow named Launch Review and why its latest failed run stopped. Make no changes.",
+          "Adapt this announcement for LinkedIn and X: Our shared content calendar launches Tuesday with team approvals.",
+          "Write a four-post X thread about planning a week of social posts in one sitting. Keep each post within 280 characters.",
+          "Plan a two-week campaign for a neighborhood bakery opening on May 10. Include dates and platforms.",
+          "Make this caption more accessible and suggest alt text for a photo of a baker holding a sourdough loaf: Fresh today! #bakerylife",
+          "Show me what RSS, AI, and social posting pieces are available in Posttu and list my existing workflow connections.",
+          "Create a draft Posttu workflow named Weekly Product Digest triggered every Monday at 9 AM UTC that uses AI to write a concise update and posts it to my connected X channel.",
+          "Test my draft workflow named Launch Preview with a simulated webhook body containing title “Spring launch”. Show the results of each step.",
+          "Check the recent runs of my Posttu workflows, inspect the latest failed run, and explain why it failed.",
+          "Explain the trigger and step order of my Posttu workflow named Launch Review without making changes."
         ]
       },
       "publication": {
         "countries": [],
-        "release_notes": "Initial public release of the Posttu workspace plugin with multi-platform publishing, content calendar management, unified inbox triage, social listening analytics, and workflow automation.",
+        "release_notes": "Initial release combining campaign writing, post scheduling, inbox triage, social listening and workflow design and diagnostics in one Posttu plugin.",
         "translations": {
           "es-ES": {
-            "subtitle": "Gestiona redes y bandeja",
-            "description": "Planifica, programa y gestiona tu presencia en redes sociales desde un solo espacio de trabajo en Posttu. Conecta tus canales autorizados para redactar y programar publicaciones, revisar calendarios, organizar etiquetas, atender mensajes y comentarios en la bandeja unificada, supervisar menciones de marca y crear flujos de automatización."
+            "subtitle": "Crea y gestiona publicaciones",
+            "description": "Adapta textos al estilo de cada red, escribe hilos y prepara campañas en el chat. Planifica, programa y gestiona tu presencia en redes sociales desde un solo espacio de trabajo en Posttu. Conecta tus canales autorizados para redactar y programar publicaciones, revisar calendarios, organizar etiquetas, atender mensajes y comentarios en la bandeja unificada, supervisar menciones de marca y crear flujos de automatización."
           },
           "fr-FR": {
-            "subtitle": "Gérez réseaux et messagerie",
-            "description": "Planifiez, programmez et gérez votre présence sur les réseaux sociaux depuis un seul espace Posttu. Connectez vos comptes autorisés pour rédiger et planifier des publications, consulter le calendrier éditorial, trier les messages et commentaires dans la boîte unifiée, suivre les mentions de marque et créer des workflows d'automatisation."
+            "subtitle": "Créez et gérez vos posts",
+            "description": "Adaptez vos textes à chaque réseau, rédigez des fils et préparez vos campagnes dans le chat. Planifiez, programmez et gérez votre présence sur les réseaux sociaux depuis un seul espace Posttu. Connectez vos comptes autorisés pour rédiger et planifier des publications, consulter le calendrier éditorial, trier les messages et commentaires dans la boîte unifiée, suivre les mentions de marque et créer des workflows d'automatisation."
           },
           "de-DE": {
-            "subtitle": "Social Media & Postfach",
-            "description": "Plane, terminiere und verwalte deine Social-Media-Kanäle in einem Posttu-Workspace. Verbinde deine autorisierten Konten, um Beiträge zu entwerfen und zu planen, den Redaktionskalender zu prüfen, Nachrichten und Kommentare im zentralen Postfach zu bearbeiten, Markenerwähnungen zu verfolgen und Automatisierungs-Workflows zu erstellen."
+            "subtitle": "Beiträge planen und verwalten",
+            "description": "Erstelle im Chat Beiträge für einzelne Plattformen, Threads und Kampagnenpläne. Plane, terminiere und verwalte deine Social-Media-Kanäle in einem Posttu-Workspace. Verbinde deine autorisierten Konten, um Beiträge zu entwerfen und zu planen, den Redaktionskalender zu prüfen, Nachrichten und Kommentare im zentralen Postfach zu bearbeiten, Markenerwähnungen zu verfolgen und Automatisierungs-Workflows zu erstellen."
           },
           "ja-JP": {
-            "subtitle": "SNS投稿・受信トレイを一元管理",
-            "description": "PosttuワークスペースからSNS運用を一元管理できます。連携済みチャネルでの投稿作成・予約、コンテンツカレンダーの確認、タグ整理、統合受信トレイでのコメント・DM対応、ブランド言及の分析、自動化ワークフローの構築に対応しています。"
+            "subtitle": "SNS投稿の作成と管理",
+            "description": "チャットで各SNS向けの文章やスレッドを作成し、キャンペーンを企画できます。 PosttuワークスペースからSNS運用を一元管理できます。連携済みチャネルでの投稿作成・予約、コンテンツカレンダーの確認、タグ整理、統合受信トレイでのコメント・DM対応、ブランド言及の分析、自動化ワークフローの構築に対応しています。"
           }
         }
       }
