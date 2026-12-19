@@ -16,4 +16,4 @@ dependencies:
       value: "posttu"
       description: "Posttu workspace MCP server for workflow run logs and diagnostics"
       transport: "streamable_http"
-      url: "https://posttu.com/api/v1/mcp/public"
+      url: "https://posttu.com/api/v1/mcp/simple"

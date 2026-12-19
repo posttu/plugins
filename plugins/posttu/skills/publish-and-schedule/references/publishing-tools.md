@@ -1,6 +1,6 @@
 # Publishing & Approval Tools Reference
 
-Exact tool names and key parameters exposed by the Posttu MCP server (`https://posttu.com/api/v1/mcp/public`):
+Exact tool names and key parameters exposed by the Posttu MCP server (`https://posttu.com/api/v1/mcp/simple`):
 
 ## Channel & Media Discovery
 
