@@ -3,20 +3,7 @@
   "mcpServers": {
     "posttu": {
       "type": "streamable-http",
-      "url": "https://posttu.com/api/v1/mcp/public",
-      "extensions": {
-        "com.openai": {
-          "auth": {
-            "type": "oauth",
-            "authorizationUrl": "https://posttu.com/api/auth/oauth2/authorize",
-            "tokenUrl": "https://posttu.com/api/auth/oauth2/token",
-            "registrationUrl": "https://posttu.com/api/auth/oauth2/register",
-            "client": {
-              "mode": "dcr"
-            }
-          }
-        }
-      }
+      "url": "https://posttu.com/api/v1/mcp/public"
     }
   }
 }
