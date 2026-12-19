@@ -2,6 +2,14 @@
 
 Turn a brief into social posts, review your publishing calendar and manage automations in one plugin.
 
+## Install in Claude Code
+
+Run this command in Claude Code to install Posttu from its public marketplace.
+
+```text
+/plugin install posttu --marketplace posttu/plugins
+```
+
 ## Write in chat
 
 Ask for platform-specific copy, a thread, a campaign plan or a brand voice edit. These four skills use the brief you provide. They do not call Posttu or save drafts.
