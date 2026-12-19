@@ -26,7 +26,8 @@ Follow this diagnostic workflow whenever troubleshooting a Posttu automation wor
    - **Unpublished draft edits**: Draft was updated via `upsert_workflow_step` but never promoted with `publish_workflow`.
 4. **Propose and validate the fix**:
    - Explain the root cause concisely with the exact failing step and evidence from `get_workflow_run_details`.
-   - Apply draft repairs (`set_workflow_trigger` / `upsert_workflow_step`), run `test_workflow`, and confirm the fix passes in `get_workflow_run_details`.
+   - For diagnosis only, stop after explaining the failure and proposed fix. Omit credentials and sensitive payloads from the response.
+   - Only when the user requests a repair and test, apply draft repairs (`set_workflow_trigger` / `upsert_workflow_step`), run `test_workflow`, and confirm the fix passes in `get_workflow_run_details`.
    - If an active run is stuck, ask before calling `cancel_workflow_run`. Ask before calling `publish_workflow` to ship the repaired draft.
 
 ## Guardrails

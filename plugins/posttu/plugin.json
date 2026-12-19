@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "posttu",
   "version": "1.0.0",
-  "description": "Manage your Posttu social media workspace: draft and schedule posts, organize content calendars, triage unified inbox conversations, monitor brand mentions, and run automation workflows.",
+  "description": "Write social posts, plan campaigns, schedule content, manage conversations, track mentions and automate publishing in Posttu.",
   "author": {
     "name": "Posttu",
     "email": "support@posttu.com",
@@ -20,7 +20,11 @@
     "workflows",
     "marketing",
     "creators",
-    "posttu"
+    "posttu",
+    "copywriting",
+    "campaigns",
+    "threads",
+    "automation"
   ],
   "extensions": {
     "com.nousresearch.hermes": {

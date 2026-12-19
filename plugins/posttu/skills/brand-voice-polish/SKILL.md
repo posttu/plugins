@@ -5,6 +5,8 @@ description: Audit and refine draft social media copy for hook strength, clarity
 
 # Brand Voice & Accessibility Polish
 
+Work from the user's brief in chat. Writing, editing and exporting examples require no Posttu tool calls. If the user also asks to save or schedule the result in Posttu, use the publish-and-schedule skill for that step. A request for copy alone never authorizes a workspace write.
+
 Elevate rough social media drafts into crisp, authentic, accessible copy while preserving the author's real meaning and facts. Explicit user instructions always take priority over these defaults.
 
 ## Workflow

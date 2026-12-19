@@ -5,6 +5,8 @@ description: Build structured multi-week social media launch plans and content c
 
 # Social Campaign & Calendar Planner
 
+Work from the user's brief in chat. Writing, editing and exporting examples require no Posttu tool calls. If the user also asks to save or schedule the result in Posttu, use the publish-and-schedule skill for that step. A request for copy alone never authorizes a workspace write.
+
 Design structured, realistic social media calendars and export-ready Posttu bulk-upload schedules. Explicit user instructions always take priority over these defaults.
 
 ## Reference Files

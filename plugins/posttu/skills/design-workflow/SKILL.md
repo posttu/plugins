@@ -19,6 +19,7 @@ Follow this disciplined 6-step protocol whenever creating or re-architecting an 
    - Trigger event (schedule cron/interval, inbound webhook, RSS feed URL, or inbox comment/mention/DM event).
    - Target channels or downstream integrations (for example X, LinkedIn, Slack, HTTP webhook).
    - Whether social actions should save drafts or publish live.
+   - If the user asks for an outline, provide it in chat. Create or edit a draft only when requested.
 2. **Discover schemas and IDs before writing**:
    - Call `list_pieces` (`search`, `includeProps: true`) and `get_piece` (`pieceName` in lowercase snake_case such as `ai`, `x`, `linkedin`, `slack`, `rss_feed`, `http`) to confirm exact trigger/action identifiers and required property keys.
    - Call `list_channels` for social channel IDs and `list_workflow_connections` for third-party app `__connectionId` values.
@@ -31,7 +32,7 @@ Follow this disciplined 6-step protocol whenever creating or re-architecting an 
    - For `condition` nodes, write rule `field` values as raw dot-paths without `{{...}}` (for example `"trigger.body.category"`), and place branch steps using `parentStepId` + `branchId`.
    - For `loop` nodes, place body steps using `parentStepId` and reference `{{loop.item}}` / `{{loop.index}}`.
    - Never hardcode API keys or secrets inside step settings.
-5. **Run a draft test**:
+5. **Offer a draft test**. For draft-only requests, stop after checking the saved graph. For an authorized test, follow the safety checks above.
    - Call `test_workflow` with a realistic `triggerPayload` (for webhook workflows referencing `trigger.body.*`, wrap fields inside `{ "body": { ... } }`).
    - Call `get_workflow_run_details` on the returned run ID to verify every step succeeded and check actual outputs.
 6. **Summarize and await confirmation to publish**:

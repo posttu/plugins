@@ -1,12 +1,6 @@
-# Posttu plugins
+# Posttu
 
-Use Posttu in your AI assistant to plan social content, manage a publishing calendar and work with automations.
-
-| Plugin | What you can do | Access |
-| --- | --- | --- |
-| [Posttu](plugins/posttu/) | Manage channels, posts, inbox and listening | Posttu account |
-| [Posttu Workflows](plugins/posttu-workflows/) | Inspect, draft and test automations | Posttu account |
-| [Posttu Content Studio](plugins/posttu-content-studio/) | Write platform-specific content and accessible captions | No sign-in |
+Install [Posttu](plugins/posttu/) once to write social copy, plan campaigns, schedule posts, manage conversations, monitor mentions and build or debug workflows. The plugin includes 12 skills. Four editorial skills work from your brief without calling the workspace.
 
 ## Use a local checkout
 
@@ -19,11 +13,11 @@ claude plugin marketplace add .
 claude plugin install posttu@posttu-plugins
 ```
 
-To try the skills without connecting a workspace, install `posttu-content-studio@posttu-plugins` instead.
+Try “Turn this launch note into an X thread and a LinkedIn post.” Ask to save a draft only when you want to write to Posttu.
 
 ## Connect a workspace
 
-Posttu and Posttu Workflows are preconfigured to use `https://posttu.com/api/v1/mcp/public`. Sign in through OAuth, select your workspace and review requested access. Start with a read-only request such as “Show my scheduled posts for next week.” Review destinations and content before approving changes.
+Posttu is configured to use `https://posttu.com/api/v1/mcp/public`. Sign in through OAuth, select your workspace and review requested access. Start with a read-only request such as “Show my scheduled posts for next week.” Review destinations and content before approving changes.
 
 ## Advanced MCP access
 

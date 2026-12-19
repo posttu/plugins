@@ -2,7 +2,7 @@
   "name": "posttu",
   "displayName": "Posttu",
   "version": "1.0.0",
-  "description": "Manage connected social channels, draft and schedule posts, organize content calendars, triage unified inbox conversations, monitor brand mentions, and run automation workflows in Posttu.",
+  "description": "Write social posts, plan campaigns, schedule content, manage conversations, track mentions and automate publishing in Posttu.",
   "author": {
     "name": "Posttu",
     "email": "support@posttu.com",
@@ -18,7 +18,13 @@
     "unified-inbox",
     "social-listening",
     "workflows",
-    "posttu"
+    "marketing",
+    "creators",
+    "posttu",
+    "copywriting",
+    "campaigns",
+    "threads",
+    "automation"
   ],
   "icon": "./assets/logo.png",
   "documentationUrl": "https://docs.posttu.com/mcp-server",

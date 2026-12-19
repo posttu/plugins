@@ -17,8 +17,9 @@ Use this skill when the user wants a ready-to-customize Posttu automation bluepr
 ## Workflow
 
 1. **Match the user's goal to a blueprint** from `references/blueprints.md` (or combine elements cleanly if their goal spans two patterns).
+   - For advice or examples, present the recipe in chat and stop. Continue only when the user requests a saved workflow.
 2. **Verify live workspace IDs**: Call `list_channels`, `list_workflow_connections`, and `get_piece` for every integration in the chosen blueprint before instantiating nodes.
 3. **Build in draft mode and test**:
    - Create the workflow (`create_workflow`), configure the trigger (`set_workflow_trigger`), and add steps (`upsert_workflow_step`).
-   - Run `test_workflow` with a realistic sample payload and inspect `get_workflow_run_details`.
+   - When a test is requested and its effects are approved, run `test_workflow` with a realistic sample payload and inspect `get_workflow_run_details`.
 4. **Confirm before publishing**: Present the blueprint summary and test results; ask for explicit confirmation before calling `publish_workflow`.

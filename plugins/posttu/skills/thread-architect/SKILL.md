@@ -5,6 +5,8 @@ description: Design and write high-retention multi-post social media threads for
 
 # Social Thread Architect
 
+Work from the user's brief in chat. Writing, editing and exporting examples require no Posttu tool calls. If the user also asks to save or schedule the result in Posttu, use the publish-and-schedule skill for that step. A request for copy alone never authorizes a workspace write.
+
 Craft tightly paced, character-accurate social threads that keep readers scrolling from post 1 to the closing CTA. Explicit user instructions always take priority over these defaults.
 
 ## Workflow

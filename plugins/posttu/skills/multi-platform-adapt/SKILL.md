@@ -5,6 +5,8 @@ description: Transform a single brief, product launch, changelog, blog post, or 
 
 # Multi-Platform Social Adaptation
 
+Work from the user's brief in chat. Writing, editing and exporting examples require no Posttu tool calls. If the user also asks to save or schedule the result in Posttu, use the publish-and-schedule skill for that step. A request for copy alone never authorizes a workspace write.
+
 Transform one core message into native-feeling posts for each requested social network rather than repeating identical copy everywhere. Explicit user instructions always take priority over these defaults.
 
 ## Reference Files
