@@ -7,7 +7,7 @@
     "email": "support@posttu.com",
     "url": "https://posttu.com"
   },
-  "homepage": "https://docs.posttu.com/mcp-server",
+  "homepage": "https://docs.posttu.com/mcp-simple",
   "repository": "https://github.com/posttu/plugins",
   "license": "MIT",
   "keywords": [

@@ -17,7 +17,7 @@ Try “Turn this launch note into an X thread and a LinkedIn post.” Ask to sav
 
 ## Connect a workspace
 
-Posttu is configured to use `https://posttu.com/api/v1/mcp/public`. Sign in through OAuth, select your workspace and review requested access. Start with a read-only request such as “Show my scheduled posts for next week.” Review destinations and content before approving changes.
+Posttu is configured to use `https://posttu.com/api/v1/mcp/simple`. Sign in through OAuth, select your workspace and review requested access. Start with a read-only request such as “Show my scheduled posts for next week.” Review destinations and content before approving changes.
 
 ## Advanced MCP access
 
@@ -25,6 +25,6 @@ For platform-specific actions, data extraction, or custom AI workflows, you can 
 
 Add `https://posttu.com/api/v1/mcp` as a separate server in your MCP client. Sign in with OAuth or use a scoped developer API key. Grant only the permissions your integration needs. The installed plugin connection stays unchanged.
 
-[See the MCP setup guide](https://docs.posttu.com/mcp-server)
+[Simplified connector setup](https://docs.posttu.com/mcp-simple) · [Full MCP server](https://docs.posttu.com/mcp-server)
 
 [Privacy](https://posttu.com/privacy) · [Terms](https://posttu.com/terms) · [Support](mailto:support@posttu.com)

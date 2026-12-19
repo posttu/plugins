@@ -47,10 +47,10 @@ If you need platform-specific actions or data extraction beyond this plugin’s 
 
 Add `https://posttu.com/api/v1/mcp` as a separate server in your MCP client. Sign in with OAuth or use a scoped developer API key. Grant only the permissions your integration needs. The installed plugin connection stays unchanged.
 
-[See the MCP setup guide](https://docs.posttu.com/mcp-server)
+[Simplified connector setup](https://docs.posttu.com/mcp-simple) · [Full MCP server](https://docs.posttu.com/mcp-server)
 
 ## Data and privacy
 
-When you invoke a Posttu tool, this plugin sends only the parameters needed to fulfill your request to Posttu's authenticated API at `https://posttu.com/api/v1/mcp/public` using your authorized OAuth 2.1 session. Access is strictly limited to your authenticated workspace and the permission scopes you approve during sign-in. This plugin stores no credentials or workspace data locally.
+When you invoke a Posttu tool, this plugin sends only the parameters needed to fulfill your request to Posttu's authenticated API at `https://posttu.com/api/v1/mcp/simple` using your authorized OAuth 2.1 session. Access is strictly limited to your authenticated workspace and the permission scopes you approve during sign-in. This plugin stores no credentials or workspace data locally.
 
 For full details, review the [Posttu Privacy Policy](https://posttu.com/privacy) and [Terms of Service](https://posttu.com/terms).
