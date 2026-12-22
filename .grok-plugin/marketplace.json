@@ -1,13 +1,13 @@
 {
   "name": "posttu-plugins",
-  "description": "Write social posts, plan campaigns, schedule content, manage conversations, track mentions and automate publishing in Posttu.",
+  "description": "Write social posts, plan campaigns, schedule content, manage conversations, track mentions and set up social automations in Posttu.",
   "owner": {
     "name": "Posttu"
   },
   "plugins": [
     {
       "name": "posttu",
-      "description": "Write social posts, plan campaigns, schedule content, manage conversations, track mentions and automate publishing in Posttu.",
+      "description": "Write social posts, plan campaigns, schedule content, manage conversations, track mentions and set up social automations in Posttu.",
       "category": "productivity",
       "source": {
         "type": "local",

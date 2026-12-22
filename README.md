@@ -1,6 +1,6 @@
 # Posttu
 
-Install [Posttu](plugins/posttu/) once to write social copy, plan campaigns, schedule posts, manage conversations, monitor mentions and build or debug workflows. The plugin includes 12 skills. Four editorial skills work from your brief without calling the workspace.
+Install [Posttu](plugins/posttu/) once to write social copy, plan campaigns, schedule posts, manage conversations, monitor mentions and set up single-channel social rules and diagnose workflow runs. The plugin includes 12 skills. Four editorial skills work from your brief without calling the workspace.
 
 ## Use a local checkout
 

@@ -19,7 +19,7 @@ Use the steps below only for a requested workspace overview. For a narrower requ
 4. **Present a concise summary**:
    - Connected channels grouped by platform (display handle/name, platform, status; omit opaque internal fields unless needed).
    - Count upcoming scheduled posts once using the raw calendar rows. Report drafts, approvals and processing separately. Include date, channel, snippet and status and flag any remaining pages.
-   - Concrete next actions the user can try (draft a post, review unread inbox items, audit the calendar, or build an automation workflow).
+   - Concrete next actions the user can try (draft a post, review unread inbox items, audit the calendar, or preview a keyword DM).
 
 ## Guardrails
 

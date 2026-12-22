@@ -1,18 +1,14 @@
-# Workflow Construction Checklist
+# Rule checklist
 
-## Required Discovery Calls Before Authoring
+Use one row only. All three tools in a row take the same arguments. Supply `name` (1–100 characters), one `channelId`, literal `message` and the trigger field. Template expressions and extra settings are unsupported.
 
-1. `list_pieces` with `search` and `includeProps: true` → locate exact `pieceName` and action/trigger `name`.
-2. `get_piece` with `pieceName` in lowercase snake_case (e.g. `ai`, `x`, `linkedin`, `rss_feed`, `slack`) → inspect full input properties.
-3. `list_channels` → obtain real `channel` IDs for Posttu social actions.
-4. `list_workflow_connections` → obtain real `__connectionId` values for third-party pieces.
+| Trigger | Preview | Save paused | Create active after confirmation |
+| --- | --- | --- | --- |
+| `keyword` in a new Instagram or Facebook comment | `preview_comment_to_dm` | `create_comment_to_dm` | `start_comment_to_dm` |
+| `likes` observed within seven days of publication | `preview_auto_plug` | `create_auto_plug` | `start_auto_plug` |
+| `minutes` after a new post is published | `preview_delayed_comment` | `create_delayed_comment` | `start_delayed_comment` |
 
-## Critical Configuration Rules
-
-- **Schedule triggers**: Always set `settings.scheduleType` (`"cron"` | `"interval"` | `"preset"`) alongside `settings.cronExpression` (or `intervalValue`/`intervalUnit` or `preset`) and `settings.timezone`. Omitting `settings.scheduleType` falls back to daily 9:00 AM UTC.
-- **Webhook test payloads**: When calling `test_workflow` on a webhook workflow referencing `{{trigger.body.title}}`, pass `triggerPayload: { body: { title: "Example" } }`.
-- **Condition rules**: Pass `field` as a raw dot-path string (e.g. `"trigger.body.priority"` or `"steps.step_ai.sentiment"`), never wrapped in `{{...}}`.
-- **Ancestor-only references**: `{{steps.<stepId>.<field>}}` can only reference steps that execute strictly before the current node in the graph path.
-- **Publishing vs activating**:
-  - `publish_workflow` promotes the current draft to an immutable production version AND activates triggers automatically.
-  - `activate_workflow` (`isActive: false` or `true`) pauses or resumes an already-published workflow without promoting draft edits.
+- A keyword matches a case-insensitive substring of up to 80 characters. The reply is a private message of up to 1,000 characters, once per commenter per post. There is no public reply.
+- Public comments allow 280 characters, once per matching post. Use an integer threshold of at least one like or a delay of 1–720 minutes. Check the tool’s supported networks and use the shorter platform limit where applicable.
+- Each rule covers a single channel. For a particular post or a group of channels, ask the user to configure that scope in Posttu. Do not silently expand the audience.
+- Check tool discovery. Channel access and workflow read permission enable previews. Saving requires workflow write permission and channel access. Starting also requires inbox write permission. If unavailable, describe the missing access.

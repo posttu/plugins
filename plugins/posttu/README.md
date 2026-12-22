@@ -29,11 +29,11 @@ Sign in with OAuth when your client requests access. Check the selected workspac
 | Review conversations | Prioritize unread messages and suggest replies in chat. |
 | Check listening | Compare positive and negative mentions over the last month. |
 | Explore workflow templates | Show how an RSS digest would work. Keep it in chat. |
-| Design a workflow | Save a draft that prepares a weekly digest every Monday at 9 AM UTC. |
+| Preview a social rule | Preview a private reply saying “Which plan interests you?” when someone comments “pricing” on my Instagram channel. |
 | Inspect a workflow | Explain the trigger and steps of my weekly digest. |
 | Investigate a failure | Find the failed step in the latest digest run and explain the error. |
 
-Supported hosts can display interactive channels, posts, calendar, inbox, listening and workflow views. Review the content, destination and timing before publishing. A workflow test can also trigger real actions. Check its steps and approve any external effects first.
+Supported hosts can display interactive channels, posts, calendar, inbox, listening, workflow and automation views. Review the content, destination and timing before publishing. Preview a keyword DM, a public comment at a like threshold or a delayed comment. Save paused or confirm a new active rule. Each choice creates a separate rule. Manage existing rules and custom graphs in the dashboard.
 
 ## Media and delivery
 

@@ -5,14 +5,14 @@
     "email": "support@posttu.com",
     "url": "https://posttu.com"
   },
-  "description": "Write social posts, plan campaigns, schedule content, manage conversations, track mentions and automate publishing in Posttu.",
-  "version": "1.0.0",
+  "description": "Write social posts, plan campaigns, schedule content, manage conversations, track mentions and set up social automations in Posttu.",
+  "version": "1.1.0",
   "plugins": [
     {
       "name": "posttu",
       "displayName": "Posttu",
       "source": "./plugins/posttu",
-      "description": "Write social posts, plan campaigns, schedule content, manage conversations, track mentions and automate publishing in Posttu.",
+      "description": "Write social posts, plan campaigns, schedule content, manage conversations, track mentions and set up social automations in Posttu.",
       "category": "Productivity",
       "tags": [
         "social-media",
