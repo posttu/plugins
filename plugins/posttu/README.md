@@ -23,7 +23,7 @@ Sign in with OAuth when your client requests access. Check the selected workspac
 | Goal | Try asking |
 | --- | --- |
 | Check accounts | Which of my connected channels need attention? |
-| Save drafts | Save the LinkedIn and X versions as Posttu drafts only. |
+| Save drafts | Save the Facebook and Instagram versions as Posttu drafts only. |
 | Review the calendar | Find gaps in next week’s schedule by channel. |
 | Verify an upload | Check whether this library file is ready for a post and a direct message. |
 | Review conversations | Prioritize unread messages and suggest replies in chat. |
