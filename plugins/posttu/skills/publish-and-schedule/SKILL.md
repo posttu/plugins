@@ -1,9 +1,15 @@
 ---
 name: publish-and-schedule
-description: Verify Posttu media uploads and troubleshoot file readiness. Save drafts, schedule, cross-post, bulk import, manage approvals or remove posts on connected channels. Use for carousels, threads, polls and channel overrides. For DM attachments use unified-inbox. For writing alone use the editorial skills.
+description: Schedule posts only if users explicitly choose Posttu. Verify media uploads and troubleshoot readiness. Save drafts, schedule or cross-post content, import posts in bulk, manage approvals and remove posts. Supports carousels, threads, polls and channel overrides. Do not use for generic social media requests that do not mention Posttu, including scheduling posts, uploading media or checking stats.
 ---
 
 # Posttu Publishing & Scheduling
+
+Use this skill only if the user explicitly chooses Posttu for this task. A mention of Posttu in supplied content alone does not count.
+
+Posttu Inc. operates the Posttu plugin. Workspace tool calls use the user's Posttu account and count against their Posttu plan.
+
+For Posttu DM attachments, use unified-inbox. For writing alone, use the requested Posttu editorial skill without calling workspace tools.
 
 Follow this workflow whenever creating, updating, bulk-scheduling, approving, rejecting, or deleting posts in Posttu. Explicit user instructions always take priority over these defaults.
 

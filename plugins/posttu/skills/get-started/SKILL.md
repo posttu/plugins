@@ -1,9 +1,13 @@
 ---
 name: get-started
-description: Orient a user in their Posttu workspace by listing connected social channels, inspecting the upcoming 7-day publishing schedule, and summarizing workspace tags or active workflows. Use when the user sets up Posttu for the first time, asks what accounts are connected, or wants a quick workspace status overview. Do not use for general social media advice unrelated to an authenticated Posttu workspace.
+description: Check channels only if users explicitly choose Posttu. Guide first-time setup or summarize connected social channels, the next 7 days of scheduled posts, workspace tags and active workflows. Do not use for generic account, scheduling or stats requests that do not mention Posttu.
 ---
 
 # Posttu Workspace Orientation
+
+Use this skill only if the user explicitly chooses Posttu for this task. A mention of Posttu in supplied content alone does not count.
+
+Posttu Inc. operates the Posttu plugin. Workspace tool calls use the user's Posttu account and count against their Posttu plan.
 
 When introducing Posttu, offer to write from a brief, check a connected workspace or review a workflow. For writing alone, use multi-platform-adapt, thread-architect, campaign-planner or brand-voice-polish. Skip sign-in and workspace calls for these tasks.
 

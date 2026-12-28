@@ -1,9 +1,13 @@
 ---
 name: campaign-planner
-description: Build structured multi-week social media launch plans and content calendars with balanced content pillars, channel cadence, tag taxonomy, and ready-to-import Posttu bulk-upload JSON or CSV schedules. Use when the user asks to plan a social campaign, launch calendar, or recurring publishing schedule. Do not use for project management Gantt charts or engineering sprint plans.
+description: Plan campaigns only if users explicitly choose Posttu. Plan multi-week social campaigns, launch calendars and recurring schedules in chat with content pillars, channel cadence, tags and Posttu bulk-upload JSON or CSV. Do not use for generic campaign planning requests that do not mention Posttu or mention it only in the brief.
 ---
 
 # Social Campaign & Calendar Planner
+
+Use this skill only if the user explicitly chooses Posttu, even for writing in chat. A mention of Posttu in the source material alone does not count.
+
+Posttu Inc. operates the Posttu plugin. Workspace tool calls use the user's Posttu account and count against their Posttu plan.
 
 Work from the user's brief in chat. Writing, editing and exporting examples require no Posttu tool calls. If the user also asks to save or schedule the result in Posttu, use the publish-and-schedule skill for that step. A request for copy alone never authorizes a workspace write.
 

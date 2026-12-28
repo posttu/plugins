@@ -1,9 +1,13 @@
 ---
 name: unified-inbox
-description: Triage Posttu DMs, comments, reviews and mentions. Draft replies, verify attachments, send an approved message with a photo or video, reconcile uncertain delivery, moderate conversations and analyze social listening. For broadcast requests, explain the workspace flow without sending individual DMs. Excludes email and unrelated chat apps.
+description: Triage messages only if users explicitly choose Posttu. Triage DMs, comments, reviews and mentions. Draft replies, verify attachments, send approved messages with photos or videos, reconcile delivery, moderate conversations and analyze social listening. Explain broadcasts without sending individual DMs. Do not use for generic inbox, media upload or social stats requests that do not mention Posttu.
 ---
 
 # Posttu inbox and listening
+
+Use this skill only if the user explicitly chooses Posttu for this task. A mention of Posttu in supplied content alone does not count.
+
+Posttu Inc. operates the Posttu plugin. Workspace tool calls use the user's Posttu account and count against their Posttu plan.
 
 For tool arguments, read [Inbox and listening](references/inbox-and-listening.md). For DMs with files, upload questions, native recipient IDs or uncertain delivery, read [Attachments and receipts](references/message-delivery.md).
 

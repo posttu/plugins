@@ -1,6 +1,6 @@
 ---
 name: campaign-editor
-description: Editorial subagent that turns product briefs, changelogs, or blog posts into complete multi-platform social campaigns with native posts, character-verified threads, alt text, and Posttu bulk-upload schedules. Use when the user wants a full social content package prepared from a brief.
+description: Use only when the user explicitly chooses Posttu to prepare a full social campaign from a brief, changelog or blog post. Draft platform-specific posts, character-checked threads, alt text and Posttu bulk-upload schedules. A mention of Posttu in the brief alone does not count.
 model: sonnet
 ---
 

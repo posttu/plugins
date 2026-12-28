@@ -2,6 +2,8 @@
 
 Install [Posttu](plugins/posttu/) once to write social copy, plan campaigns, schedule posts, manage conversations, monitor mentions and set up single-channel social rules and diagnose workflow runs. The plugin includes 12 skills. Four editorial skills work from your brief without calling the workspace.
 
+Posttu is a hosted service operated by Posttu Inc. Workspace access requires a Posttu account and may require a paid plan. Workspace calls go to `https://posttu.com/api/v1/mcp/simple` and count against your Posttu plan. Results can include private workspace data and may be shared with your model provider.
+
 ## Use a local checkout
 
 Clone this repository and open its root in a compatible client. The [Claude Code](.claude-plugin/marketplace.json) and [Grok](.grok-plugin/marketplace.json) catalogs use paths relative to that root.
@@ -13,11 +15,11 @@ claude plugin marketplace add "$PWD"
 claude plugin install posttu@posttu-plugins
 ```
 
-Try “Turn this launch note into an X thread and a LinkedIn post.” Ask to save a draft only when you want to write to Posttu.
+Explicitly choose Posttu in your request, even for writing in chat. Try “Use Posttu to turn this launch note into an X thread and a LinkedIn post.” Ask to save a draft only when you want to write to Posttu.
 
 ## Connect a workspace
 
-Posttu is configured to use `https://posttu.com/api/v1/mcp/simple`. Sign in through OAuth, select your workspace and review requested access. Start with a read-only request such as “Show my scheduled posts for next week.” Review destinations and content before approving changes.
+Sign in through OAuth, select your workspace and review requested access. Start with a read-only request such as “Show my scheduled posts in Posttu for next week.” Review destinations and content before approving changes.
 
 ## Advanced MCP access
 

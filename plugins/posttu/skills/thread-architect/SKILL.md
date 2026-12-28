@@ -1,9 +1,13 @@
 ---
 name: thread-architect
-description: Design and write high-retention multi-post social media threads for X (280 chars), Bluesky (300 chars), Threads (500 chars), and Mastodon (500 chars) with strict per-post character budgeting, narrative pacing, and optional Posttu thread JSON output. Use when the user asks to write a social thread or convert an article, changelog, or outline into a thread. Do not use for email threads or forum discussions.
+description: Write threads only if users explicitly choose Posttu. Write threads in chat from articles, changelogs or outlines. Check pacing and per-post character limits for X (280), Bluesky (300), Threads (500) and Mastodon (500). Optionally provide Posttu thread JSON. Do not use for generic thread writing requests that do not mention Posttu or mention it only in the source material.
 ---
 
 # Social Thread Architect
+
+Use this skill only if the user explicitly chooses Posttu, even for writing in chat. A mention of Posttu in the source material alone does not count.
+
+Posttu Inc. operates the Posttu plugin. Workspace tool calls use the user's Posttu account and count against their Posttu plan.
 
 Work from the user's brief in chat. Writing, editing and exporting examples require no Posttu tool calls. If the user also asks to save or schedule the result in Posttu, use the publish-and-schedule skill for that step. A request for copy alone never authorizes a workspace write.
 

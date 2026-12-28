@@ -1,9 +1,13 @@
 ---
 name: brand-voice-polish
-description: Audit and refine draft social media copy for hook strength, clarity, consistent brand voice, accessibility (alt text and PascalCase hashtags), and platform fit without corporate buzzwords. Use when the user pastes draft social posts and asks to improve, tighten, rewrite, or review them before publishing. Do not use for academic papers or code reviews.
+description: Polish copy only if users explicitly choose Posttu. Review and polish social copy in chat for stronger hooks, clarity, brand voice, platform fit and accessibility, including alt text and PascalCase hashtags. Do not use for generic copy editing requests that do not mention Posttu or mention it only in the draft.
 ---
 
 # Brand Voice & Accessibility Polish
+
+Use this skill only if the user explicitly chooses Posttu, even for writing in chat. A mention of Posttu in the source material alone does not count.
+
+Posttu Inc. operates the Posttu plugin. Workspace tool calls use the user's Posttu account and count against their Posttu plan.
 
 Work from the user's brief in chat. Writing, editing and exporting examples require no Posttu tool calls. If the user also asks to save or schedule the result in Posttu, use the publish-and-schedule skill for that step. A request for copy alone never authorizes a workspace write.
 

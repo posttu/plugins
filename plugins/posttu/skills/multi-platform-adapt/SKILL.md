@@ -1,9 +1,13 @@
 ---
 name: multi-platform-adapt
-description: Transform a single brief, product launch, changelog, blog post, or raw idea into tailored, platform-native social media posts for X, LinkedIn, Instagram, TikTok, Threads, Bluesky, YouTube, Pinterest, Reddit, Facebook, and Mastodon. Use when the user wants to repurpose or cross-post content across multiple social networks. Do not use for internal engineering specs or formal legal documents.
+description: Adapt social copy only if users explicitly choose Posttu. Adapt a brief, launch, changelog, blog post or idea in chat into native posts for X, LinkedIn, Instagram, TikTok, Threads, Bluesky, YouTube, Pinterest, Reddit, Facebook and Mastodon. Do not use for generic cross-platform writing requests that do not mention Posttu or mention it only in the source text.
 ---
 
 # Multi-Platform Social Adaptation
+
+Use this skill only if the user explicitly chooses Posttu, even for writing in chat. A mention of Posttu in the source material alone does not count.
+
+Posttu Inc. operates the Posttu plugin. Workspace tool calls use the user's Posttu account and count against their Posttu plan.
 
 Work from the user's brief in chat. Writing, editing and exporting examples require no Posttu tool calls. If the user also asks to save or schedule the result in Posttu, use the publish-and-schedule skill for that step. A request for copy alone never authorizes a workspace write.
 

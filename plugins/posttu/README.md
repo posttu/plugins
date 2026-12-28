@@ -2,6 +2,8 @@
 
 Turn a brief into social posts, review your publishing calendar and manage automations in one plugin.
 
+Posttu is a hosted service operated by Posttu Inc. Workspace access requires a Posttu account and may require a paid plan. Workspace calls go to `https://posttu.com/api/v1/mcp/simple` and count against your Posttu plan. Results can include private workspace data and may be shared with your model provider.
+
 ## Install in Claude Code
 
 Run this command in Claude Code to install Posttu from its public marketplace.
@@ -12,9 +14,9 @@ Run this command in Claude Code to install Posttu from its public marketplace.
 
 ## Write in chat
 
-Ask for platform-specific copy, a thread, a campaign plan or a brand voice edit. These four skills use the brief you provide. They do not call Posttu or save drafts.
+Explicitly choose Posttu in your request, even for writing in chat. Mentioning Posttu only in the text you supply does not select the plugin. The four editorial skills use your brief to adapt copy, write threads, plan campaigns or polish brand voice. They do not call Posttu or save drafts.
 
-> Turn this announcement into a LinkedIn post and a four-part X thread. Our shared calendar now supports team approvals.
+> Use Posttu to turn this announcement into a LinkedIn post and a four-part X thread. Our shared calendar now supports team approvals.
 
 ## Connect your workspace
 
@@ -22,16 +24,16 @@ Sign in with OAuth when your client requests access. Check the selected workspac
 
 | Goal | Try asking |
 | --- | --- |
-| Check accounts | Which of my connected channels need attention? |
+| Check accounts | Which of my connected channels in Posttu need attention? |
 | Save drafts | Save the Facebook and Instagram versions as Posttu drafts only. |
-| Review the calendar | Find gaps in next week’s schedule by channel. |
-| Verify an upload | Check whether this library file is ready for a post and a direct message. |
-| Review conversations | Prioritize unread messages and suggest replies in chat. |
-| Check listening | Compare positive and negative mentions over the last month. |
-| Explore workflow templates | Show how an RSS digest would work. Keep it in chat. |
-| Preview a social rule | Preview a private reply saying “Which plan interests you?” when someone comments “pricing” on my Instagram channel. |
-| Inspect a workflow | Explain the trigger and steps of my weekly digest. |
-| Investigate a failure | Find the failed step in the latest digest run and explain the error. |
+| Review the calendar | Find gaps in next week’s Posttu schedule by channel. |
+| Verify an upload | Check whether this file in my Posttu library is ready for a post and a direct message. |
+| Review conversations | Prioritize unread messages in my Posttu inbox and suggest replies in chat. |
+| Check listening | Use Posttu to compare positive and negative mentions over the last month. |
+| Explore workflow templates | Show how an RSS digest would work in Posttu. Keep it in chat. |
+| Preview a social rule | In Posttu, preview a private reply saying “Which plan interests you?” when someone comments “pricing” on my Instagram channel. |
+| Inspect a workflow | Explain the trigger and steps of my weekly digest in Posttu. |
+| Investigate a failure | Find the failed step in the latest Posttu digest run and explain the error. |
 
 Supported hosts can display interactive channels, posts, calendar, inbox, listening, workflow and automation views. Review the content, destination and timing before publishing. Preview a keyword DM, a public comment at a like threshold or a delayed comment. Save paused or confirm a new active rule. Each choice creates a separate rule. Manage existing rules and custom graphs in the dashboard.
 

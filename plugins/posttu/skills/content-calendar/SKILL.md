@@ -1,9 +1,13 @@
 ---
 name: content-calendar
-description: Inspect, audit, reorganize, and tag Posttu content calendars across connected social channels. Use when the user asks what is scheduled, wants to spot calendar gaps or channel imbalances, reschedule posts into open slots, or create and apply workspace tags to posts, inbox threads, workflows, or media. Do not use for personal calendar apps like Google Calendar or Outlook.
+description: Audit calendars only if users explicitly choose Posttu. Audit scheduled posts across channels, spot gaps and imbalances, reschedule into open slots and manage tags for posts, inbox threads, workflows and media. Do not use for generic calendar, scheduling or stats requests that do not mention Posttu.
 ---
 
 # Posttu Content Calendar & Tag Management
+
+Use this skill only if the user explicitly chooses Posttu for this task. A mention of Posttu in supplied content alone does not count.
+
+Posttu Inc. operates the Posttu plugin. Workspace tool calls use the user's Posttu account and count against their Posttu plan.
 
 Follow this workflow to audit schedules, identify publishing gaps, reschedule posts, and maintain clean campaign taxonomy in Posttu. Explicit user instructions always take priority over these defaults.
 

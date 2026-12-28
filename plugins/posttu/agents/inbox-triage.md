@@ -1,6 +1,6 @@
 ---
 name: inbox-triage
-description: Triages unread direct messages, comments, mentions, and reviews in the Posttu unified inbox, groups them by urgency and sentiment, and prepares draft responses for human approval. Use when the user asks to catch up on inbox activity or prioritize community responses.
+description: Use only when the user explicitly asks to review or prioritize activity in their Posttu inbox. Group unread direct messages, comments, mentions and reviews by urgency and sentiment and draft responses for human approval.
 model: sonnet
 ---
 

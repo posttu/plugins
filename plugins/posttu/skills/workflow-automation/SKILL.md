@@ -1,9 +1,15 @@
 ---
 name: workflow-automation
-description: Inspect saved Posttu workflows, trace steps, review execution history, list simple automations or pause one specific simple automation. Route new social rules to design-workflow, ideas to workflow-templates and failed runs to debug-workflow-runs.
+description: Inspect workflows only if users explicitly choose Posttu. Inspect saved workflows, trace steps, review run history, list simple automations or pause one specific rule. Do not use for generic workflow or social automation requests that do not mention Posttu.
 ---
 
 # Inspect a workflow or pause a rule
+
+Use this skill only if the user explicitly chooses Posttu for this task. A mention of Posttu in supplied content alone does not count.
+
+Posttu Inc. operates the Posttu plugin. Workspace tool calls use the user's Posttu account and count against their Posttu plan.
+
+For other Posttu requests, use design-workflow for new social rules, workflow-templates for ideas and debug-workflow-runs for failures.
 
 For a saved workflow, match its name or ID with `list_workflows`, then use `get_workflow`. Explain its trigger, branching and effects with [the inspection guide](references/workflow-protocol.md). Use `get_workflow_runs` for status and timestamps. State what the data establishes about live and draft versions.
 

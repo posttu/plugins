@@ -1,6 +1,6 @@
 ---
 name: workflow-architect
-description: Plan a Posttu social automation, preview a supported rule or explain existing workflow behavior from run evidence.
+description: Use only when the user explicitly selects Posttu to plan a social automation, preview a supported rule or explain existing workflow behavior from run evidence.
 model: sonnet
 ---
 
