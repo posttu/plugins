@@ -1,15 +1,28 @@
 # Posttu
 
-Turn a brief into social posts, review your publishing calendar and manage automations in one plugin.
+Plan campaigns, draft and schedule posts across channels, manage your inbox, follow brand mentions and automate replies. Posttu includes 13 skills and a hosted MCP connector. Four writing skills work in chat without an account.
 
-Posttu is a hosted service operated by Posttu Inc. Workspace access requires a Posttu account and may require a paid plan. Workspace calls go to `https://posttu.com/api/v1/mcp/simple` and count against your Posttu plan. Results can include private workspace data and may be shared with your model provider.
+Posttu Inc. operates the hosted service. Workspace tools require a Posttu account and may require a paid plan. OAuth grants and workspace permissions determine which tools you can use.
+
+## Install in Hermes Agent
+
+With Hermes 1.0.0 or later, install [Posttu from the community catalog](https://github.com/NousResearch/hermes-agent/blob/main/plugin-catalog/posttu.yaml). Check the version shown by Hermes. The catalog pins a reviewed release and may lag behind this repository.
+
+```sh
+hermes plugins install posttu
+hermes plugins enable posttu
+hermes mcp login posttu
+```
+
+Select a workspace. For a read-only test, grant **Channels Read** and **Calendar Read** and ask “Which channels are connected in Posttu and what’s scheduled for the next seven days?” To inspect recordings, grant **Clipper Read**. Keep the MCP server’s trust setting at `untrusted`. Hermes may prompt for individual reads or writes. Run `hermes plugins update posttu` when a newer catalog version is available.
 
 ## Install in Claude Code
 
 Run this command in Claude Code to install Posttu from its public marketplace.
 
 ```text
-/plugin install posttu --marketplace posttu/plugins
+/plugin marketplace add posttu/plugins
+/plugin install posttu@posttu-plugins
 ```
 
 ## Write in chat
@@ -43,6 +56,42 @@ Upload new files in Posttu first. The plugin can finalize a completed upload and
 
 [Upload guide](https://docs.posttu.com/guides/media-uploads) · [Messages with media](https://docs.posttu.com/guides/sending-messages-with-media)
 
+## Turn a recording into drafts
+
+1. Ask “Use Posttu Clipper to list recent workspace recordings. Show titles and durations only.” Choose the right episode before requesting an estimate.
+2. Ask “Use Posttu to estimate three vertical clips from that episode. Show the credit estimate and maximum hold. Stop before processing.” Starting a paid job requires a valid approval or an applicable spending allowance.
+3. To proceed, ask “Use Posttu to start those three clips within the quoted maximum.” Approve the matching estimate in Posttu if your existing allowance does not cover it.
+4. Once the project is ready, ask “Use Posttu to show my strongest cuts and their timestamps. Prepare draft previews for the two I keep.” Review the destinations and copy before saving. Saving drafts does not schedule or publish them.
+
+See the [Clipper guide](https://docs.posttu.com/guides/clipper) for scopes, estimates and safe retries.
+
+## Hosted tools
+
+The [Simple MCP connector](https://docs.posttu.com/mcp-reference/simple) offers up to 80 tools, including 28 for Clipper. Your client lists the tools available to the selected workspace and OAuth grants. Hermes may prefix tool names with the server name. The table uses their original MCP names.
+
+| Task | Tools |
+| --- | --- |
+| Channels and calendar | `list_channels`, `get_schedule` |
+| Posts | `list_posts`, `get_post`, `create_post`, `update_post`, `delete_post` |
+| Imports and review | `bulk_upload_posts`, `get_bulk_upload_status`, `approve_posts`, `reject_posts`, `move_post_to_draft` |
+| Uploads | `get_media_status`, `finalize_media` |
+| Tags | `list_tags`, `create_tag`, `update_tag`, `delete_tag`, `tag_item` |
+| Clipper projects | `list_clipper_sources`, `list_clipper_projects`, `get_clipper_project`, `read_clipper_excerpt`, `list_clipper_presets` |
+| Receipts, edits and rendering | `get_clipper_operation`, `find_clipper_operation`, `edit_clipper_project`, `render_clipper_cut`, `cancel_clipper_job` |
+| Estimates and processing | `estimate_clipper`, `get_clipper_estimate`, `start_clipper` |
+| Variants and drafts | `prepare_clipper_variants`, `apply_clipper_variants`, `list_clipper_draft_channels`, `prepare_clipper_drafts`, `create_clipper_drafts` |
+| Performance, search and captions | `get_clipper_performance`, `search_clipper_moments`, `get_clipper_translation`, `update_clipper_translation`, `get_clipper_visual_matches`, `read_clipper_source_map` |
+| Clipper rules | `list_clipper_rules`, `preview_clipper_rule`, `save_clipper_rule`, `pause_clipper_rule` |
+| Inbox and replies | `list_inbox`, `get_message_history`, `send_message`, `send_comment` |
+| Conversation status | `mark_thread_read`, `update_thread_pin`, `update_thread_priority`, `update_thread_archived` |
+| Moderation | `delete_inbox_item`, `hide_inbox_item`, `like_inbox_item`, `unlike_inbox_item`, `report_inbox_item` |
+| Listening | `list_tracked_keywords`, `create_tracked_keyword`, `get_listening_analytics` |
+| Workflows | `list_workflows`, `get_workflow`, `get_workflow_runs`, `get_workflow_run_details`, `list_workflow_connections` |
+| Keyword replies | `preview_comment_to_dm`, `create_comment_to_dm`, `start_comment_to_dm` |
+| Like thresholds | `preview_auto_plug`, `create_auto_plug`, `start_auto_plug` |
+| Delayed comments | `preview_delayed_comment`, `create_delayed_comment`, `start_delayed_comment` |
+| Automation management | `pause_automation`, `list_automations`, `get_automation` |
+
 ## Advanced MCP access
 
 If you need platform-specific actions or data extraction beyond this plugin’s tools, you can use Posttu’s full MCP server.
@@ -51,8 +100,10 @@ Add `https://posttu.com/api/v1/mcp` as a separate server in your MCP client. Sig
 
 [Simplified connector setup](https://docs.posttu.com/mcp-simple) · [Full MCP server](https://docs.posttu.com/mcp-server)
 
-## Data and privacy
+## What leaves your device
 
-When you invoke a Posttu tool, this plugin sends only the parameters needed to fulfill your request to Posttu's authenticated API at `https://posttu.com/api/v1/mcp/simple` using your authorized OAuth 2.1 session. Access is strictly limited to your authenticated workspace and the permission scopes you approve during sign-in. This plugin stores no credentials or workspace data locally.
+Workspace calls send the requested arguments to Posttu Inc. at `https://posttu.com/api/v1/mcp/simple` and count against your plan. Private post content, media details, transcript excerpts, inbox messages and analytics returned by tools may reach your model provider. Use the smallest necessary grants. Your MCP client handles sign-in and credential storage.
 
-For full details, review the [Posttu Privacy Policy](https://posttu.com/privacy) and [Terms of Service](https://posttu.com/terms).
+Depending on permissions, tools can create drafts, publish, approve or delete posts, finalize uploads, send messages, moderate conversations, change tags, enable ongoing rules and spend credits on background video processing. The hosted tool catalog can change independently of the plugin version. This package installs no local hooks, shell commands, telemetry or background processes.
+
+[Privacy](https://posttu.com/privacy) · [Terms](https://posttu.com/terms) · [Support](mailto:support@posttu.com)

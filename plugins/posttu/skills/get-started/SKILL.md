@@ -9,7 +9,9 @@ Use this skill only if the user explicitly chooses Posttu for this task. A menti
 
 Posttu Inc. operates the Posttu plugin. Workspace tool calls use the user's Posttu account and count against their Posttu plan.
 
-When introducing Posttu, offer to write from a brief, check a connected workspace or review a workflow. For writing alone, use multi-platform-adapt, thread-architect, campaign-planner or brand-voice-polish. Skip sign-in and workspace calls for these tasks.
+When introducing Posttu, offer to write from a brief, turn a recording into clips, check a connected workspace or review a workflow. For writing alone, use multi-platform-adapt, thread-architect, campaign-planner or brand-voice-polish. Skip sign-in and workspace calls for these tasks.
+
+Use clipper for Posttu recording links, podcasts, transcript excerpts, clip estimates, edits, private drafts or rules for future videos. Skip the general workspace overview. If the tools are missing, check Studio access and explicit `clipper:read` in [Connect agent](https://posttu.com/dashboard/clipper?agents=simple). Reconnect through the host with only the permissions needed for the task.
 
 Use the steps below only for a requested workspace overview. For a narrower request, fetch only the data needed. An inbox question or a run investigation does not require a calendar check.
 

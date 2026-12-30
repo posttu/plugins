@@ -58,4 +58,4 @@ Inspect `success`, `data.platform`, `data.timestamp`, `data.messageIds` and `dat
 
 A 502 with `partial: true` may include IDs for parts already sent. Public MCP errors may omit receipt details. On a timeout, 409, 5xx, `retryable: false` or uncertain outcome, check history for the same participant, time, text and attachments. If only the caption arrived, verify that the photo failed before seeking confirmation for a photo-only send. Never replay the entire message automatically. If history is unavailable or inconclusive, report uncertainty and stop.
 
-The [direct API](https://docs.posttu.com/guides/sending-messages-with-media) supports replay of the same body with its original Idempotency-Key for 24 hours. Public MCP has no header argument. A new request can duplicate delivery.
+Give each approved `send_message` a unique top-level `idempotencyKey`. Reuse it only with identical arguments. Without a key, identical inputs share a receipt for 24 hours. Always reconcile first. A newly approved missing part is a different request and needs a new key. The [direct API](https://docs.posttu.com/guides/sending-messages-with-media) uses the `Idempotency-Key` header.

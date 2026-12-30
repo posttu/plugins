@@ -30,7 +30,7 @@ Follow [Uploads and media readiness](media-uploads.md) for upload headers, per-f
 
 Inspect each returned `outcomes[].id` and `accepted` when available. A URL import can move from PROCESSING to a draft, pending approval or scheduled state, or fail with `failureReason`. Review every target separately. Never resubmit a batch to repair one failed row.
 
-For direct REST create and bulk requests, the same Idempotency-Key and body can replay a receipt within 24 hours. This is an HTTP header outside the public MCP arguments. Do not assume automatic deduplication. Reconcile unknown writes before retrying.
+Give each approved `create_post` or `bulk_upload_posts` request a unique top-level `idempotencyKey`. Reuse it only with identical arguments. Without a key, identical inputs share a receipt for 24 hours. Reconcile uncertain writes before retrying.
 
 ## Approval Pool & Lifecycle
 
@@ -38,5 +38,5 @@ Approval and rejection require an active member with approval rights and a user 
 
 - **`approve_posts`** (`posts:write`): `{ postIds: string[], scheduleMode?: "SCHEDULE_APPROVED" | "WAIT_FOR_ALL" }` — Approves pending posts.
 - **`reject_posts`** (`posts:write`): `{ postIds: string[], reason?: string }` — Rejects pending posts with optional feedback.
-- **`move_post_to_draft`** (`posts:write`): `{ postId: string, isMultiPost?: boolean }` — Reverts a scheduled or approved post back to draft.
+- **`move_post_to_draft`** (`posts:write`) returns the selected `postId` to draft. For one post, use `isMultiPost: false` and `expectedRevision` from the latest `get_post` field `publishing.revision`. Set `confirmedNotPublished: true` only if the user explicitly checked the platform and confirmed this post is absent.
 - **`delete_post`** (`posts:delete`): `{ id: string, isScheduled?: boolean }` — Deletes a post (always confirm with the user first).

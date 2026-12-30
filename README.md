@@ -1,8 +1,24 @@
 # Posttu
 
-Install [Posttu](plugins/posttu/) once to write social copy, plan campaigns, schedule posts, manage conversations, monitor mentions and set up single-channel social rules and diagnose workflow runs. The plugin includes 12 skills. Four editorial skills work from your brief without calling the workspace.
+Plan campaigns, draft and schedule posts across channels, manage your inbox, follow brand mentions and automate replies. Posttu includes 13 skills and a hosted MCP connector. Four writing skills work in chat without an account.
 
-Posttu is a hosted service operated by Posttu Inc. Workspace access requires a Posttu account and may require a paid plan. Workspace calls go to `https://posttu.com/api/v1/mcp/simple` and count against your Posttu plan. Results can include private workspace data and may be shared with your model provider.
+Posttu Inc. operates the hosted service. Workspace tools require a Posttu account and may require a paid plan. OAuth grants and workspace permissions determine which tools you can use.
+
+## Install in Hermes Agent
+
+With Hermes 1.0.0 or later, install [Posttu from the community catalog](https://github.com/NousResearch/hermes-agent/blob/main/plugin-catalog/posttu.yaml). Check the version shown by Hermes. The catalog pins a reviewed release and may lag behind this repository.
+
+```sh
+hermes plugins install posttu
+hermes plugins enable posttu
+hermes mcp login posttu
+```
+
+Select a workspace. For a read-only test, grant **Channels Read** and **Calendar Read** and ask “Which channels are connected in Posttu and what’s scheduled for the next seven days?” To inspect recordings, grant **Clipper Read**. Keep the MCP server’s trust setting at `untrusted`. Hermes may prompt for individual reads or writes. Run `hermes plugins update posttu` when a newer catalog version is available.
+
+## Explore the tools
+
+[See all 80 hosted tools](plugins/posttu/README.md#hosted-tools), for publishing, calendars, media, conversations, listening and workflows. Start with `list_channels`, `get_schedule` and `list_inbox`. For video work, use `list_clipper_projects` to find a recording and `prepare_clipper_drafts` to preview channel drafts.
 
 ## Use a local checkout
 
@@ -20,6 +36,12 @@ Explicitly choose Posttu in your request, even for writing in chat. Try “Use P
 ## Connect a workspace
 
 Sign in through OAuth, select your workspace and review requested access. Start with a read-only request such as “Show my scheduled posts in Posttu for next week.” Review destinations and content before approving changes.
+
+## What leaves your device
+
+Workspace calls send the requested arguments to Posttu Inc. at `https://posttu.com/api/v1/mcp/simple` and count against your plan. Private post content, media details, transcript excerpts, inbox messages and analytics returned by tools may reach your model provider. Use the smallest necessary grants. Your MCP client handles sign-in and credential storage.
+
+Depending on permissions, tools can create drafts, publish, approve or delete posts, finalize uploads, send messages, moderate conversations, change tags, enable ongoing rules and spend credits on background video processing. The hosted tool catalog can change independently of the plugin version. This package installs no local hooks, shell commands, telemetry or background processes.
 
 ## Advanced MCP access
 

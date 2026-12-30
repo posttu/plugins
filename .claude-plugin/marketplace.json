@@ -5,14 +5,14 @@
     "email": "support@posttu.com",
     "url": "https://posttu.com"
   },
-  "description": "Write social posts, plan campaigns, schedule content, manage conversations, track mentions and set up social automations in Posttu.",
-  "version": "1.1.0",
+  "description": "Schedule social posts, plan campaigns, manage your inbox, track mentions and automate replies. Posttu includes 13 skills and up to 80 hosted tools, including video clipping.",
+  "version": "1.2.0",
   "plugins": [
     {
       "name": "posttu",
       "displayName": "Posttu",
       "source": "./plugins/posttu",
-      "description": "Write social posts, plan campaigns, schedule content, manage conversations, track mentions and set up social automations in Posttu.",
+      "description": "Schedule social posts, plan campaigns, manage your inbox, track mentions and automate replies. Posttu includes 13 skills and up to 80 hosted tools, including video clipping.",
       "category": "Productivity",
       "tags": [
         "social-media",
@@ -27,7 +27,9 @@
         "copywriting",
         "campaigns",
         "threads",
-        "automation"
+        "automation",
+        "video-clipping",
+        "podcasts"
       ],
       "strict": true
     }

@@ -9,7 +9,7 @@ Use this skill only if the user explicitly chooses Posttu for this task. A menti
 
 Posttu Inc. operates the Posttu plugin. Workspace tool calls use the user's Posttu account and count against their Posttu plan.
 
-For other Posttu requests, use design-workflow for new social rules, workflow-templates for ideas and debug-workflow-runs for failures.
+For other Posttu requests, use clipper to inspect, propose or pause rules for clipping future videos. Use design-workflow for new social rules, workflow-templates for ideas and debug-workflow-runs for failures.
 
 For a saved workflow, match its name or ID with `list_workflows`, then use `get_workflow`. Explain its trigger, branching and effects with [the inspection guide](references/workflow-protocol.md). Use `get_workflow_runs` for status and timestamps. State what the data establishes about live and draft versions.
 

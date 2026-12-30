@@ -11,6 +11,8 @@ Posttu Inc. operates the Posttu plugin. Workspace tool calls use the user's Post
 
 For Posttu DM attachments, use unified-inbox. For writing alone, use the requested Posttu editorial skill without calling workspace tools.
 
+Use clipper for recording selection, edits, renders and private Clipper drafts. Draft approval covers only that preview. On a later scheduling request, check `drafts[].postId` with `get_post`. To schedule that exact draft, open it in Posttu. Changing its timestamp with `update_post` leaves it a draft. Avoid creating a duplicate. For a requested new post from a private render, verify its `mediaId` with `get_media_status` and follow the workflow below.
+
 Follow this workflow whenever creating, updating, bulk-scheduling, approving, rejecting, or deleting posts in Posttu. Explicit user instructions always take priority over these defaults.
 
 ## Reference Files
@@ -42,7 +44,7 @@ Follow this workflow whenever creating, updating, bulk-scheduling, approving, re
    - For team approvals, call `list_posts` or `get_post` to verify post IDs and content before calling `approve_posts`, `reject_posts`, or `move_post_to_draft`.
    - Always require explicit user confirmation naming the post ID and summary before calling `delete_post`.
 6. **Verify each target**
-   - Read IDs from `create_post.data` or bulk `postIds`. Inspect per-ID `outcomes` when available. Acceptance means saved or queued. Check each ID with `get_post` and each asset with `get_media_status`. Report the actual draft, pending approval, processing, failed, scheduled or published state. A ready file does not establish publication.
+   - Read IDs from `create_post.data` or bulk `postIds`. Inspect per-ID `outcomes` when available. Acceptance means saved or queued. Check each ID with `get_post` and each asset with `get_media_status`. Report each `publishing.phase` and any next action or retry time. Only `published` confirms publication.
    - On a timeout, 409, 502 or partial failure, stop automatic retries. Look up known IDs, check batch status or search the matching calendar window and draft list. Public errors may hide individual outcomes. Resolve uncertainty before proposing a retry for missing targets only.
 
 ## Guardrails

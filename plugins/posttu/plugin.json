@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "posttu",
-  "version": "1.1.0",
-  "description": "Write social posts, plan campaigns, schedule content, manage conversations, track mentions and set up social automations in Posttu.",
+  "version": "1.2.0",
+  "description": "Schedule social posts, plan campaigns, manage your inbox, track mentions and automate replies. Posttu includes 13 skills and up to 80 hosted tools, including video clipping.",
   "author": {
     "name": "Posttu",
     "email": "support@posttu.com",
@@ -24,7 +24,9 @@
     "copywriting",
     "campaigns",
     "threads",
-    "automation"
+    "automation",
+    "video-clipping",
+    "podcasts"
   ],
   "extensions": {
     "com.nousresearch.hermes": {

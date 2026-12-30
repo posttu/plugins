@@ -1,13 +1,13 @@
 {
   "name": "posttu-plugins",
-  "description": "Write social posts, plan campaigns, schedule content, manage conversations, track mentions and set up social automations in Posttu.",
+  "description": "Schedule social posts, plan campaigns, manage your inbox, track mentions and automate replies. Posttu includes 13 skills and up to 80 hosted tools, including video clipping.",
   "owner": {
     "name": "Posttu"
   },
   "plugins": [
     {
       "name": "posttu",
-      "description": "Write social posts, plan campaigns, schedule content, manage conversations, track mentions and set up social automations in Posttu.",
+      "description": "Schedule social posts, plan campaigns, manage your inbox, track mentions and automate replies. Posttu includes 13 skills and up to 80 hosted tools, including video clipping.",
       "category": "productivity",
       "source": {
         "type": "local",
@@ -19,7 +19,8 @@
         "posttu content",
         "posttu schedule",
         "posttu inbox",
-        "posttu workflows"
+        "posttu workflows",
+        "posttu clipper"
       ],
       "domains": [
         "posttu.com",

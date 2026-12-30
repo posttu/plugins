@@ -20,6 +20,8 @@ For tool arguments, read [Inbox and listening](references/inbox-and-listening.md
 
 ## Reply or organize
 
+For a reply based on a Posttu recording, use clipper to find passages cleared for Inbox with `search_clipper_moments`. Show the proposed answer and source times for review. Keep private transcript excerpts and project links out of the reply.
+
 1. A request for a suggestion ends with copy in chat. For a requested send, show the account, recipient or public thread, exact text and ordered attachments. Require explicit confirmation before `send_message` or `send_comment`. Reconfirm any change to the destination or content.
 2. For DMs use `messageData.message` for text and `messageData.media` for ordered objects. Check each workspace file with `get_media_status` and wait for **LIVE** before sending. A post can accept a verified processing upload earlier. Keep DM attachment fields out of comments.
 3. Check the receipt. A timeout, conflict, partial result or ambiguous server error may follow a real send. Stop and inspect the same thread before proposing any retry, even if the tool suggests retrying.
