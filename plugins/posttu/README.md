@@ -16,6 +16,26 @@ hermes mcp login posttu
 
 Select a workspace. For a read-only test, grant **Channels Read** and **Calendar Read** and ask “Which channels are connected in Posttu and what’s scheduled for the next seven days?” To inspect recordings, grant **Clipper Read**. Keep the MCP server’s trust setting at `untrusted`. Hermes may prompt for individual reads or writes. Run `hermes plugins update posttu` when a newer catalog version is available.
 
+## Install in Hermes Agent
+
+With Hermes 1.0.0 or later, install Posttu from the [Hermes catalog](https://github.com/NousResearch/hermes-agent/blob/main/plugin-catalog/posttu.yaml).
+
+```sh
+hermes plugins install posttu
+```
+
+Choose **Yes** when Hermes asks to enable Posttu. If you skipped the prompt, run `hermes plugins enable posttu`.
+
+You can now ask “Use Posttu to turn this launch note into three posts” without signing in. To work with your calendar, inbox or connected channels, sign in with OAuth.
+
+```sh
+hermes mcp login posttu
+```
+
+Select your workspace. For a read-only test, grant **Channels Read** and **Calendar Read**, then ask “Which channels are connected in Posttu and what’s scheduled for the next seven days?” Hermes may ask you to approve each read.
+
+The plugin uses the [simplified connector](https://docs.posttu.com/mcp-simple). For platform-specific tools or scraping, see [Advanced MCP access](#advanced-mcp-access).
+
 ## Install in Claude Code
 
 Run this command in Claude Code to install Posttu from its public marketplace.
