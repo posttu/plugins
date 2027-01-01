@@ -1,6 +1,6 @@
 # Posttu
 
-Plan campaigns, draft and schedule posts across channels, manage your inbox, follow brand mentions and automate replies. Posttu includes 13 skills and a hosted MCP connector. Four writing skills work in chat without an account.
+Plan campaigns, draft and schedule posts across channels, search your inbox in natural language, follow brand mentions and automate replies. Posttu includes 13 skills and a hosted MCP connector. Four writing skills work in chat without an account.
 
 Posttu Inc. operates the hosted service. Workspace tools require a Posttu account and may require a paid plan. OAuth grants and workspace permissions determine which tools you can use.
 
@@ -18,7 +18,7 @@ Select a workspace. For a read-only test, grant **Channels Read** and **Calendar
 
 ## Explore the tools
 
-[See all 80 hosted tools](plugins/posttu/README.md#hosted-tools), for publishing, calendars, media, conversations, listening and workflows. Start with `list_channels`, `get_schedule` and `list_inbox`. For video work, use `list_clipper_projects` to find a recording and `prepare_clipper_drafts` to preview channel drafts.
+[See all 81 hosted tools](plugins/posttu/README.md#hosted-tools), for publishing, calendars, media, conversations, listening and workflows. Start with `list_channels`, `get_schedule` and `list_inbox`. For video work, use `list_clipper_projects` to find a recording and `prepare_clipper_drafts` to preview channel drafts.
 
 ## Use a local checkout
 

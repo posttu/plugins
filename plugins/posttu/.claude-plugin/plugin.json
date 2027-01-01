@@ -1,8 +1,8 @@
 {
   "name": "posttu",
   "displayName": "Posttu",
-  "version": "1.2.0",
-  "description": "Schedule social posts, plan campaigns, manage your inbox, track mentions and automate replies. Posttu includes 13 skills and up to 80 hosted tools, including video clipping.",
+  "version": "1.3.0",
+  "description": "Schedule social posts, plan campaigns, search your inbox in natural language, track mentions and automate replies. Posttu includes 13 skills and up to 81 hosted tools, including video clipping.",
   "author": {
     "name": "Posttu",
     "email": "support@posttu.com",

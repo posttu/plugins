@@ -1,6 +1,6 @@
 # Posttu
 
-Plan campaigns, draft and schedule posts across channels, manage your inbox, follow brand mentions and automate replies. Posttu includes 13 skills and a hosted MCP connector. Four writing skills work in chat without an account.
+Plan campaigns, draft and schedule posts across channels, search your inbox in natural language, follow brand mentions and automate replies. Posttu includes 13 skills and a hosted MCP connector. Four writing skills work in chat without an account.
 
 Posttu Inc. operates the hosted service. Workspace tools require a Posttu account and may require a paid plan. OAuth grants and workspace permissions determine which tools you can use.
 
@@ -41,6 +41,7 @@ Sign in with OAuth when your client requests access. Check the selected workspac
 | Save drafts | Save the Facebook and Instagram versions as Posttu drafts only. |
 | Review the calendar | Find gaps in next week’s Posttu schedule by channel. |
 | Verify an upload | Check whether this file in my Posttu library is ready for a post and a direct message. |
+| [Search the inbox](https://docs.posttu.com/guides/searching-inbox) | Find complaints about late deliveries in Posttu from last week. Leave everything unread. |
 | Review conversations | Prioritize unread messages in my Posttu inbox and suggest replies in chat. |
 | Check listening | Use Posttu to compare positive and negative mentions over the last month. |
 | Explore workflow templates | Show how an RSS digest would work in Posttu. Keep it in chat. |
@@ -67,7 +68,7 @@ See the [Clipper guide](https://docs.posttu.com/guides/clipper) for scopes, esti
 
 ## Hosted tools
 
-The [Simple MCP connector](https://docs.posttu.com/mcp-reference/simple) offers up to 80 tools, including 28 for Clipper. Your client lists the tools available to the selected workspace and OAuth grants. Hermes may prefix tool names with the server name. The table uses their original MCP names.
+The [Simple MCP connector](https://docs.posttu.com/mcp-reference/simple) offers up to 81 tools, including 28 for Clipper. Your client lists the tools available to the selected workspace and OAuth grants. Hermes may prefix tool names with the server name. The table uses their original MCP names.
 
 | Task | Tools |
 | --- | --- |
@@ -82,7 +83,7 @@ The [Simple MCP connector](https://docs.posttu.com/mcp-reference/simple) offers 
 | Variants and drafts | `prepare_clipper_variants`, `apply_clipper_variants`, `list_clipper_draft_channels`, `prepare_clipper_drafts`, `create_clipper_drafts` |
 | Performance, search and captions | `get_clipper_performance`, `search_clipper_moments`, `get_clipper_translation`, `update_clipper_translation`, `get_clipper_visual_matches`, `read_clipper_source_map` |
 | Clipper rules | `list_clipper_rules`, `preview_clipper_rule`, `save_clipper_rule`, `pause_clipper_rule` |
-| Inbox and replies | `list_inbox`, `get_message_history`, `send_message`, `send_comment` |
+| Inbox and replies | `list_inbox`, `search_inbox`, `get_message_history`, `send_message`, `send_comment` |
 | Conversation status | `mark_thread_read`, `update_thread_pin`, `update_thread_priority`, `update_thread_archived` |
 | Moderation | `delete_inbox_item`, `hide_inbox_item`, `like_inbox_item`, `unlike_inbox_item`, `report_inbox_item` |
 | Listening | `list_tracked_keywords`, `create_tracked_keyword`, `get_listening_analytics` |
